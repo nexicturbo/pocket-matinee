@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05272a">
+<meta name="description" content="The groom dials zero and asks for his wife. You're the bride. Take the night shift at La Palma and choose who hears the call. One playable episode, six endings.">
+<title>Hold for the Bride · A switchboard drama</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230c3f41'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23ffce81' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ee643c'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:F;src:url(../art/Fraunces.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:F;src:url(../art/FrauncesI.ttf);font-style:italic;font-weight:100 900;font-display:swap}
+@font-face{font-family:G;src:url(../art/geist.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:M;src:url(../art/plex.woff2);font-display:swap}
+:root{--paper:#fff0cf;--gold:#f8c778;--sea:#082e31;--wood:#4a281b;--shade:#112e2d;--red:#b13521;--sky:#1a6566;color-scheme:dark}
+*{box-sizing:border-box}
+body,h1,h2,p,blockquote{margin:0}
+body{background:radial-gradient(ellipse at 50% 55%,#174b49,transparent 73%),#041e22;color:var(--paper);font-family:G,Arial,sans-serif;display:grid;align-content:center;min-height:100svh;min-height:100dvh;padding:22px 0 15px;overflow-wrap:anywhere}
+button,a{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;border:0;background:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid #f7844b;outline-offset:4px}
+section:focus{outline:none}
+a{text-decoration:none}
+main,footer,.cap{width:min(1110px,93vw);margin:auto}
+.cap,footer,.meter,.label,.tools,.braid,.tag{display:flex;align-items:center}
+.cap,footer,.meter,.tag{justify-content:space-between}
+.cap,footer,.meter,.label,.tag,.cabinet,.folio{font:400 11.5px/1.2 M,monospace;letter-spacing:.07em;text-transform:uppercase}
+.cap{margin-bottom:17px;color:#b4cbba}
+.cap a,.tools button,.again{display:flex;align-items:center;gap:8px}
+button svg{flex:none;width:18px;height:18px}
+button[disabled]{opacity:.34;cursor:default}
+.tools{gap:19px}
+.tools button{padding:6px 0;color:#fde7ba}
+.cap a svg{width:24px;height:24px;border-radius:5px}
+.cap a:hover,footer a:hover,.tools button:not([disabled]):hover,.again:hover{color:#fda55e}
+main{display:grid;grid-template-columns:45fr 55fr;box-shadow:0 19px 66px #0110107a,0 3px 4px #0008;border:1px solid #87533d;border-radius:16px;overflow:hidden;isolation:isolate}
+.scene{position:relative;isolation:isolate;background:#09525a;min-width:0;overflow:hidden}
+#sky{position:absolute;bottom:0;left:0;width:100%;height:100%;z-index:-3}
+.titles{position:absolute;left:0;right:0;top:4.2%;text-align:center;color:#fff5d8;text-shadow:0 3px 0 #34131629}
+.folio{font-size:11px;color:#ffcd85;display:flex;align-items:center;justify-content:center;gap:12px;letter-spacing:.24em}
+.folio:after,.folio:before{content:'';display:block;width:35px;border-top:1px solid #fed98da8}
+h1{font-family:F,Georgia,serif;font-size:clamp(53px,6vw,78px);letter-spacing:-.052em;line-height:.89;font-weight:500;font-variation-settings:'SOFT' 31,'opsz' 96;margin-top:.2em}
+h1 span{display:block}h1 i{font-weight:390;letter-spacing:-.048em;color:#ffe7a9}
+h1 em{font-weight:380;font-size:.64em;letter-spacing:-.048em}
+.scene .place{position:absolute;display:flex;align-items:center;justify-content:center;bottom:4.5%;width:100%;font:11px M,monospace;letter-spacing:.18em;text-transform:uppercase;color:#f1c98e}
+.scene .place:before,.scene .place:after{content:'✦';padding:0 15px;color:#eb6c40}
+.board{background:repeating-linear-gradient(178deg,#29130f22 0 1px,#b163410d 1px 4px),linear-gradient(123deg,#592d20 0%,#3b201d 64%,#522a19);position:relative;padding:13px 14px 14px;box-shadow:inset 4px 0 8px #15090980}
+.rim{border:1px solid #ffcd7c94;border-radius:7px;padding:6px;box-shadow:0 0 0 2px #20150e99;background:#57301f;display:flex;flex-direction:column;height:100%}
+.meter{position:relative;background:linear-gradient(175deg,#103f40,#0a292a);border:1px solid #161511;border-radius:4px 4px 0 0;padding:15px 28px;color:#ffda8b;min-height:49px}
+.screw,.meter:after,.meter:before{display:block;content:'';height:8px;width:8px;border-radius:100%;background:linear-gradient(139deg,#90603a,#f6d68e 45%,#482c18 46%,#482c18 59%,#ce8753 60%,#9e643f);box-shadow:0 1px 2px #251a0d}
+.meter:after,.meter:before{position:absolute;top:calc(50% - 4px)}
+.meter:before{left:9px}.meter:after{right:9px;transform:rotate(-65deg)}
+.clock{color:#ffe7ae;white-space:nowrap}
+.on{width:9px;height:9px;display:inline-block;margin-right:9px;background:#ff7744;border-radius:100%;box-shadow:0 0 8px #f66b28b5,inset 0 2px 2px #ffd48d;vertical-align:baseline;animation:signal 3s ease-in-out infinite alternate}
+.sheet{color:var(--shade);background:radial-gradient(ellipse at 50% 40%,#fff6dd,#fae9c4 84%,#e4c48b 117%);padding:28px clamp(22px,3.2vw,39px) 24px;position:relative;flex:1;border-top:3px solid #dfa966;box-shadow:inset 0 4px 7px #5a311318}
+.sheet:before{pointer-events:none;content:'';position:absolute;inset:0;opacity:.092;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 132 132' width='132' height='132' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.71' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)' opacity='.85'/%3E%3C/svg%3E")}
+.tag{color:#78502c;font-size:10.5px;font-weight:bold;letter-spacing:.1em}
+#steps{display:flex;gap:4px}
+#steps i{display:inline-block;border:1px solid #995f3d;width:17px;height:5px;border-radius:1px}
+#steps .full{background:#a34527;border-color:#a34527}
+h2{font:500 clamp(30px,3.22vw,42px)/1.06 F,Georgia,serif;letter-spacing:-.047em;margin:.29em 0 .38em;font-variation-settings:'opsz' 71}
+#lead,#after{font:400 clamp(16px,1.32vw,18px)/1.51 G,Arial,sans-serif;color:#273d36;letter-spacing:-.008em}
+.label{margin:21px 0 9px;display:flex;align-items:center;gap:9px;color:#99412e;font-size:11.4px;letter-spacing:.08em;font-weight:600}
+.label:after{content:'';flex:1;display:block;height:1px;background:#b6744290}
+.label svg{width:17px;height:17px;flex-shrink:0}
+blockquote{font-family:F,Georgia,serif;font-weight:420;color:#652b22;font-size:clamp(23px,1.94vw,27px);line-height:1.21;letter-spacing:-.021em;font-style:italic;font-variation-settings:'opsz' 60}
+#after{margin-top:16px;font-size:15.5px;font-weight:560}
+#after:empty{display:none}
+.cabinet{background:linear-gradient(175deg,#16494a 0%,#113739 48%,#0a2b2f);padding:17px 22px 19px;position:relative;border-top:2px solid #c79354;border-radius:0 0 4px 4px;color:#f8ce8d;min-height:224px}
+.cabinet>strong{display:block;font-weight:400;font-size:10.7px;margin:0 0 12px 3px;letter-spacing:.12em}
+#opts{display:grid;gap:9px}
+.opt{width:100%;display:flex;align-items:center;gap:12px;padding:5px 13px 5px 10px;text-align:left;min-height:50px;background:linear-gradient(#28585a,#1c4b4d);box-shadow:inset 0 1px 0 #ffffff38,0 2px 0 #00191a,0 3px 8px #06141977;border:1px solid #6d918588;border-radius:7px;letter-spacing:0;text-transform:none;font:525 16px/1.19 G,Arial,sans-serif;color:#fff3d8;transition:background .14s,transform .14s}
+.opt .socket{position:relative;display:grid;place-items:center;width:26px;height:26px;flex-shrink:0;border-radius:50%;background:conic-gradient(from .92turn,#7a431f,#f9ce86,#975837,#e8ae64,#ffe6af,#976444,#6b330e);box-shadow:0 1px 2px 1px #05171d}
+.socket:after{content:'';width:52%;height:52%;background:#071216;border-radius:100%;box-shadow:inset 0 2px 5px #000,0 0 0 2px #663821}
+.opt small{min-width:32px;font:500 13px/1.6 M,monospace;text-align:center;background:linear-gradient(150deg,#fce4aa,#e5b775);border-radius:2px;color:#211d12;letter-spacing:.02em}
+.arrow{font:22px/1 Georgia,serif;margin-left:auto;color:var(--gold);padding-left:3px}
+.opt:active{transform:translateY(2px)}
+@media(hover:hover){.opt:hover{background:linear-gradient(148deg,#376b65,#205a54);border-color:#ffe1a8}.opt:hover .socket:after{background:#f76732;box-shadow:0 0 12px #ff8141,inset 0 1px 2px #ffd993}}
+.opt:focus-visible .socket:after,.opt.patched .socket:after{background:#ff7b4b;box-shadow:0 0 11px #ff7644,inset 0 2px 3px #ffe38a}
+.opt.patched{border-color:#ffdca8}
+footer{font-size:10.6px;color:#aac8b3;padding-top:15px;gap:12px}
+footer a{color:#eed29a}
+#dots{display:flex;align-items:center;gap:6px}
+#dots i{height:8px;width:8px;background:#0b292a;border:1px solid #82a28e;border-radius:50%}
+#dots .seen{background:var(--gold);box-shadow:0 0 7px #ffd57b45;border-color:#ffd48b}
+.archive{margin-right:6px}
+@keyframes signal{0%,67%{opacity:1}86%{opacity:.55}100%{opacity:1}}
+@keyframes wait{0%,100%{opacity:.5}50%{opacity:1}}
+.storyIn{animation:rise .29s ease-out}
+@keyframes rise{from{transform:translateY(5px);opacity:.3}to{transform:translateY(0);opacity:1}}
+@media(min-width:851px){.sheet{min-height:345px}.board{min-height:667px}.opt{min-height:51px}}
+@media(max-width:850px){
+ body{padding:10px 0 17px;align-content:start}main,footer,.cap{width:min(580px,96vw)}main{display:block;border-radius:11px}.cap{font-size:10.5px;margin-bottom:8px}
+ .cap a svg{height:20px;width:20px}.tools{gap:15px}.tools button{padding:6px 1px;gap:5px}
+ .scene{height:clamp(138px,19.7svh,208px);background:linear-gradient(#10484e,#a45c45)}
+ .scene .place{display:none}.titles{text-align:left;left:5.4%;top:50%;right:30%;transform:translateY(-50%)}.folio{font-size:9px;letter-spacing:.16em;justify-content:start;gap:7px}.folio:before{display:none}.folio:after{width:24px}
+ h1{font-size:clamp(43px,11.6vw,63px);margin-top:12px}
+ #sky{width:100%;height:100%}.board{padding:6px}.rim{padding:3px}
+ .meter{padding:9px 23px;font-size:10.3px;min-height:33px;letter-spacing:.045em}
+ .meter:before{left:7px}.meter:after{right:7px}
+ .sheet{padding:18px 21px 19px;border-width:2px}
+ .tag{font-size:9.5px}#steps i{width:12px;height:4px}h2{font-size:clamp(26px,7vw,34px);margin:.3em 0}
+ #lead{font-size:16px;line-height:1.39}.label{margin:13px 0 6px;font-size:10.5px}.label svg{width:15px;height:15px}
+ blockquote{font-size:clamp(21px,5.42vw,25px);line-height:1.19}.cabinet{padding:13px 12px 14px;min-height:0}
+ .cabinet>strong{font-size:9.8px;margin:0 0 10px 2px}
+ .opt{font-size:15.4px;padding:6px 9px;gap:9px;min-height:48px}.opt .socket{width:22px;height:22px}.opt small{font-size:11px;min-width:26px}
+ footer{font-size:9.4px;padding:12px 2px}#dots{gap:4px}
+}
+@media(max-height:770px) and (max-width:850px){.scene{height:128px}.sheet{padding:14px 18px}h1{font-size:42px}.opt{min-height:44px}.cabinet{padding:11px}.label{margin:10px 0 4px}#opts{gap:7px}.cap{margin-bottom:5px}}
+@media(max-width:370px){.cap{font-size:9.2px}.tools{gap:12px}.opt{font-size:14px;gap:7px}.sheet{padding:14px 15px}#lead{font-size:15px}blockquote{font-size:19px}.arrow{font-size:17px}.folio{font-size:8px}h1{font-size:37px}.scene{height:120px}footer{font-size:8px}#dots{gap:3px}#dots i{height:6px;width:6px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="cap"><a href="../"><svg viewBox="0 0 28 28" aria-hidden="true"><rect fill="#ffc67f" width="28" height="28" rx="6"/><path d="M6 6h16v16H6ZM1 14h26M14 1v26" fill="none" stroke="#093334" stroke-width="2"/><path d="m11 9 8 5-8 5z" fill="#fff1cb" stroke="#093334"/></svg>Pocket Matinee</a><div class="tools"><button id="back" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 4 3 11l7 7M4 11h9q8 0 8 9"/></svg>Back</button><button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path id="speaker" d="m16 9 6 6m0-6-6 6"/></svg><span>Sound off</span></button></div></header>
+<main>
+<div class="scene">
+<svg id="sky" role="img" aria-label="Moonlit Art Deco hotel. Lit windows change as you connect each room." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 700" preserveAspectRatio="xMidYMid slice"></svg>
+<div class="titles"><div class="folio">Night shift · 01</div><h1><span>Hold <em>for</em></span><span><em>the</em> <i>Bride</i></span></h1></div>
+<div class="place">Miami Beach · 1964</div>
+</div>
+<div class="board"><div class="rim">
+<div class="meter"><span><span class="on"></span>La Palma Hotel</span><span id="clock" class="clock"></span></div>
+<section id="notice" class="sheet" tabindex="-1" aria-labelledby="title">
+<div id="page" aria-live="polite" aria-atomic="true"><div class="tag"><span id="stage"></span><span id="steps" aria-hidden="true"></span></div>
+<h2 id="title"></h2>
+<p id="lead"></p>
+<div class="label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5.8 2.2c1-.6 2-.3 2.4.5L11 7.2q.6 1.1-.4 2l-2 2c1.4 2.2 3.1 3.9 5.4 5.3l2-1.9q.9-.9 2-.3l4.2 2.5q1.3.8.6 2.4c-1.5 3.3-3.5 4-6.8 2.8C9.3 19.6 4.4 15.3 2.1 8.6c-1-3-.1-5 3.7-6.4Z"/></svg><span id="source"></span></div>
+<blockquote id="line"></blockquote><p id="after"></p></div></section>
+<div class="cabinet"><strong id="hint">Make the connection</strong><div id="opts" role="group" aria-labelledby="hint"></div></div>
+</div></div></main>
+<footer><span>Story by <a href="../">Henderson Mejia</a></span><div id="dots" role="img" aria-label="Endings found"></div></footer>
+<noscript>Turn on JavaScript to run this hotel switchboard.</noscript>
+<script>
+'use strict';
+
+const story={
+ desk:{
+  t:'A call for his wife',at:'11:48 PM',from:'Daniel',room:'Room 810',lit:[8],
+  lead:'You gave the night operator the evening off. Now you’re at the switchboard of your own hotel, one floor above your rehearsal dinner. Your fiancé calls.',
+  voice:'Room 614, please. That’s my wife’s room. And for God’s sake, don’t wake the bride.',
+  go:[['614','Connect them and listen in.','quiet'],['810','“Too late, darling.”','caught'],['PA','Let the ballroom hear him.','broadcast']]},
+ quiet:{
+  t:'The other end',at:'11:49 PM',from:'Inez',room:'Room 614',lit:[8,6],
+  lead:'A woman picks up. You can hear a little boy in the room asking if Daddy’s coming down for cake.',
+  voice:'You said you’d tell Vera before the rehearsal. How many times do you expect me to sit upstairs while you marry someone?',
+  go:[['614','Cut Daniel off. Talk to Inez alone.','privateWife'],['810','Keep listening. Let him answer.','signature']]},
+ caught:{
+  t:'He knows your voice',at:'11:49 PM',from:'Daniel',room:'Room 810',lit:[8],
+  lead:'There’s a long pause. Even from here you can hear the double click of his lighter. He quit in March. Or so he told you.',
+  voice:'Vera, we’ve been separated for years. Ask your mother. She booked the room herself.',
+  go:[['201','Ask your mother why she’s paying.','mother'],['614','“I’ll ask your wife.”','invited']]},
+ broadcast:{
+  t:'A toast',at:'11:49 PM',from:'Mama',room:'Ballroom',lit:[1,8],
+  lead:'The band stops halfway through a waltz. A hundred and sixteen guests hear Daniel ask for his wife. He hangs up. Someone grabs the microphone.',
+  voice:'Vera, your father’s friends are still here. Give me the line before you ruin everything we’ve worked for.',
+  go:[['PA','Give Mama the microphone.','toast'],['614','Ask his wife if she wants it.','invited']]},
+ privateWife:{
+  t:'Two women only',at:'11:50 PM',from:'Inez',room:'Room 614',lit:[6],
+  lead:'“I’m Vera. Is it safe to talk?” A door closes gently on the little boy. Inez exhales.',
+  voice:'He tried this with a girl in Tampa. Got her to sign her hotel over the morning after. I kept the guest book. Do you want to see it?',
+  go:[['L','“Bring it to the laundry stairs.”','team'],['T','“Get me the girl in Tampa.”','tampa']]},
+ signature:{
+  t:'One little favor',at:'11:50 PM',from:'Daniel',room:'Room 810',lit:[6,8],
+  lead:'His voice has gone soft. You know that voice. He used it to ask for the master key.',
+  voice:'One more night, Inez. Once Vera signs the hotel over we can go home. I put the papers in the top drawer, right under her gloves.',
+  go:[['D','Open the drawer without a sound.','drawer'],['PA','Route his next words downstairs.','witnesses']]},
+ mother:{
+  t:'The reason she paid',at:'11:50 PM',from:'Mama',room:'Room 201',lit:[2],
+  lead:'The line goes dead twice before she answers. You ask why Daniel’s wife is upstairs on the family account.',
+  voice:'I paid for one room and a second opinion. Ask that woman what happened to the last hotel he married into.',
+  go:[['614','“Stay on. We’ll ask together.”','three'],['T','Ask for the name of that hotel.','tampa']]},
+ invited:{
+  t:'An invitation',at:'11:50 PM',from:'Inez',room:'Room 614',lit:[6],
+  lead:'Inez answers on the first ring. You introduce yourself as the bride. She laughs once, and then she starts to cry.',
+  voice:'Your mother brought me here. I can give you proof. But promise you’ll keep my little boy out of this. He still thinks his daddy’s a good man.',
+  go:[['L','“Meet me by the laundry stairs. Alone.”','team'],['201','“Stay there. Let’s get Mama on.”','three']]},
+ toast:{
+  t:'A room full of witnesses',at:'11:50 PM',from:'Mama',room:'Ballroom',lit:[1],
+  lead:'Your mother taps the microphone with her wedding ring. The same three taps she used to give your bedroom door.',
+  voice:'Mr. Vale, would you come up to the bandstand and tell my daughter what Daniel did to your hotel in Tampa?',
+  go:[['PA','Give Mr. Vale the floor.','witnesses'],['810','Warn Daniel. See where he runs.','trap']]},
+ team:{
+  end:1,t:'The laundry stairs',at:'11:56 PM',from:'Inez',room:'Service landing',lit:[6,5,4,3,2,1],
+  lead:'You meet her out of sight of the guests. She gives you the register. On the first page is a photograph of two women arm in arm. One is Inez. The other is your mother in a wedding dress.',
+  voice:'Turn it over, Vera. You need to see who she married.',after:'You and Inez keep the book between you.'},
+ tampa:{
+  end:2,t:'Tampa calling',at:'11:54 PM',from:'Long distance',room:'Hotel Valencia',lit:[2,6],
+  lead:'The clerk in Tampa knows Daniel’s name. When you ask to speak with the woman who lost her hotel, the clerk gives you an extension. Three digits. You’ve just dialed them.',
+  voice:'She checked into your hotel this morning, Miss Vera. Room 614.',after:'You call Inez back. This time you let her explain.'},
+ drawer:{
+  end:3,t:'Carbon copy',at:'11:51 PM',from:'Daniel',room:'Outside the door',lit:[8,7],
+  lead:'The papers are under your gloves. So is a second copy, already signed in a good imitation of your hand. You slide it down the mail chute just before his key turns.',
+  voice:'Honey? Did you see anyone come in here?',after:'The night clerk downstairs has your proof.'},
+ witnesses:{
+  end:4,t:'The house hears it',at:'11:52 PM',from:'Mr. Vale',room:'Bandstand',lit:[1,2,3,4,5,6,7,8],
+  lead:'A guest steps up to the bandstand and unfolds a bill of sale. Hotel Valencia, Tampa. One dollar. Daniel bolts for the lobby. Your guests quietly close ranks around the doors.',
+  voice:'I witnessed the signature on that sale. And I witnessed the one on this hotel yesterday.',after:'There are a hundred and sixteen reasons he can’t deny it.'},
+ three:{
+  end:5,t:'A family rate',at:'11:52 PM',from:'Mama',room:'Room 201',lit:[2,6,7],
+  lead:'You bridge the lines. Inez says, “Tell her, Mama.” You check the plugs twice. Only one of you is supposed to call her that.',
+  voice:'I told you I’d introduce you girls one day. I didn’t think it would take the same lousy man.',after:'You hang up on Daniel. Your sister stays on.'},
+ trap:{
+  end:6,t:'Going down',at:'11:55 PM',from:'Night porter',room:'Garage',lit:[1,3,8],
+  lead:'“They know, Daniel.” The line goes dead. From the board you follow the elevator lights down to the garage. The porter calls before the doors have finished opening.',
+  voice:'He got into your car, Miss Vera. Should I tell him about the lady in the back seat?',after:'The woman from 614 has been waiting for him.'}
+}
+
+const $=id=>document.getElementById(id)
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),small=matchMedia('(max-width:850px)')
+function postcard(){
+ const mobile=small.matches, SVG=$('sky'), w=mobile?820:520,h=mobile?354:700
+ SVG.setAttribute('viewBox','0 0 '+w+' '+h)
+ let seed=19775
+ const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+ function rect(x,y,a,b,c,r=0){return '<rect x="'+x+'" y="'+y+'" width="'+a+'" height="'+b+'" fill="'+c+'" rx="'+r+'"/>'}
+ function circ(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+ function path(d,c,at=''){return '<path d="'+d+'" fill="'+c+'" '+at+'/>'}
+ function g(x,y,s,txt,angle=0){return '<g transform="translate('+x+' '+y+') scale('+s+') rotate('+angle+')">'+txt+'</g>'}
+ function ink(b,c,wd=1){return path(b,'none','stroke="'+c+'" stroke-width="'+wd+'"')}
+ function star(x,y,r,c){return g(x,y,r,path('M0-1Q.015 0 .68 0 .015 0 0 1-.015 0-.68 0-.015 0 0-1',c))}
+ function palm(x,y,z,tilt,flipped=false){
+  const green='#03242a',lit='#133e3e'
+  let frond=(a,k,c)=>{
+   let raw=path('M0 0 Q54 -56 132 -11 Q62 -42 0 5',c)
+   raw+=many(19,i=>{
+    let t=(i+.2)/19,u=2*t*(1-t)*54+t*t*132,v=-112*t*(1-t)-11*t*t,m=1.1-t*.71
+    let l=17+24*Math.sin(t*3.14159)+9*rand(),b=11+rand()*13
+    return g(u,v,m,path('M-3 -1 q17 8 '+b+' '+l+' q-9 -22 -24 -32Z',c)+path('M0 0 q-1 -9 -24 -25 q21 11 31 22Z',c),-36+t*28)
+   })
+   return g(0,0,k,raw,a)
+  }
+  const tree=path('M-3 -2 Q24 96 -37 271 L-4 271 Q37 108 3 -3Z',green)+path('M0 4 Q23 80 0 153 Q26 75 4 -3Z',lit)
+   +many(7,i=>frond([-79,-57,-30,2,28,56,83][i],.68+rand()*.45,i%3===0?lit:green))
+   +'<g transform="scale(-1 1)">'+many(6,i=>frond([-68,-36,-13,14,38,71][i],.64+rand()*.48,i===1?lit:green))+'</g>'+circ(0,3,10,green)
+  return g(x,y,z,'<g transform="scale('+(flipped?-1:1)+' 1)">'+tree+'</g>',tilt)
+ }
+ function hotel(){
+  let a=rect(25,95,232,228,'#1e5360')+rect(24,95,160,228,'#e28d62')+rect(13,94,171,8,'#ffc883')+rect(183,94,84,8,'#fc7748')
+  a+=rect(81,38,131,277,'#277078')+rect(72,38,100,277,'#ffc385')+rect(64,36,115,8,'#fde3a0')+rect(179,36,41,8,'#ff8356')
+  a+=rect(104,14,65,26,'#c66948')+rect(109,12,57,27,'#ffe39b')+rect(96,10,83,6,'#ff9461')
+  for(let j of [118,125,132,139,146,153])a+=rect(j,18,3,17,'#ae6649')
+  a+=rect(136,-30,2,42,'#ffbf74')+circ(137,-32,3.5,'#ffdb8a')+circ(137,-32,1.65,'white')+ink('M129 11v-26M145 11v-26','#fab276',1.2)
+  a+=rect(142,53,37,249,'#28484a',7)+rect(146,57,29,239,'#143f42',4)
+  a+='<text x="160.5" y="77" font-size="17.6" text-anchor="middle" font-weight="600" font-family="M,monospace" fill="#ffbb81">'+many(8,i=>'<tspan x="160.5" y="'+(79+25*i)+'">'+'LA PALMA'[i]+'</tspan>')+'</text>'
+  a+=ink('M139 55V292 M181 52V295','#fe6745',2)+ink('M185 49V296','#f49a64',1.7)
+  for(let rr=0;rr<8;rr++){
+   let y=59+rr*28,level=8-rr
+   let lit=''
+   let loc=rr>1?[29,46,63,80,97,114,190,211,231]:[80,97,114,190]
+   for(let x of loc){
+    a+=rect(x,y,13,20,x<141?'#995648':'#143b49',5)+rect(x,y+4,13,16,'#0b3d46')
+    let wlit=rand()<.17
+    a+=rect(x+2,y+2,9,17,wlit?'#eb9161':'#155062',4)
+    a+=rect(x+2,y+8,9,11,wlit?'#ffd886':'#103d48')
+    a+=rect(x+6,y+4,1,15,'#965849')+rect(x,y+10,13,1,x<141?'#e58d5e':'#29414a')
+    if(x===97||x===114||x===211){
+     lit+=rect(x+1,y+1,11,18,'#ffdc78',3)+rect(x+1,y+7,11,12,'#fffbbb')+rect(x+6,y+4,1,15,'#ce7949')+rect(x,y+10,13,1,'#d96943')+circ(x+6,y+9,22,'url(#glow)')
+    }
+   }
+   a+='<g id="floor'+level+'" opacity="0" style="transition:opacity .35s">'+lit+'</g>'
+   let edge=rr>1?14:65
+   a+=rect(edge,y+21,124-edge,4,'#ffdc95',2)+rect(edge,y+25,124-edge,2,'#c3653f')
+   a+=rect(187,y+21,rr>1?73:30,4,'#ef885b',2)
+  }
+  a+=rect(3,278,269,40,'#184853')+rect(-9,278,292,6,'#ffdd98')+rect(-8,284,289,4,'#d55d42')
+  a+=many(16,i=>rect(i*16+9,292,10,23,i%2?'#ffb767':'#f7805d'))
+  a+=rect(106,284,80,35,'#153439')+rect(114,291,64,29,'#ffde9b')+rect(145,291,3,29,'#914d3b')
+  a+=path('M100 287H190L207 300H84Z','#ab382b')+rect(83,299,125,6,'#ff7045',2)
+  for(let i=0;i<4;i++)a+=rect(98-i*6,319+i*4,96+i*12,3,'#f7ab75')
+  return a
+ }
+ const def='<defs><linearGradient id="skywash" x1="15%" y1="0%" x2="27%" y2="95%"><stop stop-color="#082d36"/><stop offset=".43" stop-color="#166570"/><stop offset=".62" stop-color="#c16c5f"/><stop offset=".76" stop-color="#ff925f"/><stop offset="1" stop-color="#e95a36"/></linearGradient><radialGradient id="glow"><stop stop-color="#fff0a2" stop-opacity=".65"/><stop offset="1" stop-color="#f6af4a" stop-opacity="0"/></radialGradient><linearGradient id="fade"><stop stop-color="#042d33"/><stop offset=".35" stop-color="#04343b" stop-opacity=".93"/><stop offset=".66" stop-color="#022a30" stop-opacity="0"/></linearGradient><pattern id="fibers" width="80" height="80" patternUnits="userSpaceOnUse">'+many(134,i=>rect(rand()*80,rand()*80,rand()*1.45,.6,rand()>.5?'#ffe7b6':'#181723'))+'</pattern></defs>'
+ let mx=mobile?704:355,my=mobile?135:339,base=mobile?313:589
+ let art=rect(0,0,w,h,'url(#skywash)')+many(76,i=>circ(rand()*w,rand()*(base-96),rand()*.78+.16,'#f7ddb2'))
+ art+=many(9,i=>star(rand()*w,rand()*(base-130),2+rand()*4.7,'#ffde99'))
+ art+=circ(mx,my,mobile?95:125,'#ff9b59')+circ(mx,my,mobile?91:120,'#ffb55c')+circ(mx,my,mobile?88:116,'#ffd684')
+ art+=many(12,i=>rect(mx-166+rand()*265,my+70+rand()*52,46+rand()*114,.5+rand()*3,i%2?'#ee7856':'#fa9860',2))
+ art+=many(32,i=>{let x=(w+30)/32*i,y=base-31-rand()*(mobile?81:109),a=rand()*29+13
+ return rect(x,y,a,178,i%3?'#1c5154':'#196067')+rect(x+3,y-7,a-6,9,'#28545a')+many(8,j=>rect(x+2+(j%3)*6,y+6+Math.floor(j/3)*13,2,5,rand()>.35?'#bd8463':'#ffce78'))})
+ art+=rect(0,base-3,w,170,'#092e35')
+ art+=many(144,i=>rect(rand()*w,base+rand()*70,rand()*39+7,rand()*1.2+.23,['#29686a','#2b5050','#e07445','#fbb270'][i%4],1))
+ art+=g(mobile?471:110,mobile?99:246,mobile?.68:1.071,hotel())
+ art+=mobile?palm(765,115,.97,-6,true)+palm(391,183,.79,-9):palm(66,307,1.13,7,false)+palm(472,366,1.26,-11,true)+palm(417,492,.59,-8)+palm(78,453,.72,3,true)
+ art+=path('M0 '+(base-17)+' Q90 '+(base-27)+' 150 '+(base+5)+'Q240 '+(base+59)+' '+w+' '+(base+19)+'V'+h+'H0Z','#03252a')
+ art+=many(64,i=>{let x=i<32?rand()*w*.32:w-rand()*w*.25,y=base+59+rand()*75
+ return g(x,y,rand()*1.3+.3,path('M0 0Q2 -43 26 -86Q15 -38 0 1','#03252a'),rand()*180-95)})
+ if(mobile) art+=rect(0,0,w,h,'url(#fade)')
+ art+='<rect width="100%" height="100%" fill="url(#fibers)" opacity=".23"/>'
+ SVG.innerHTML=def+art
+}
+
+const route=['desk'], endings=new Set()
+let busy=false, sfx=false, ctx=null;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)$('sound').style.display='none'
+try{
+ const seen=JSON.parse(localStorage.getItem('palma.endings.v1')||'[]')
+ if(Array.isArray(seen))seen.filter(n=>Number.isInteger(n)&&n>=1&&n<=6).forEach(n=>endings.add(n))
+}catch{}
+function remember(id){
+ endings.add(id)
+ try{localStorage.setItem('palma.endings.v1',JSON.stringify([...endings]))}catch{}
+}
+function clickSound(connected=false){
+ if(!sfx)return
+ try{
+  ctx=ctx||new AC()
+  if(ctx.state==='suspended')ctx.resume().catch(()=>{})
+  function impact(at,hz,amp,tail){
+   const b=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*tail),ctx.sampleRate)
+   let a=b.getChannelData(0)
+   for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.exp(-7*i/a.length)
+   const f=ctx.createBiquadFilter(),s=ctx.createBufferSource(),g=ctx.createGain()
+   f.type='bandpass';f.Q.value=1.34;f.frequency.value=hz
+   g.gain.value=amp;s.buffer=b
+   s.connect(f).connect(g).connect(ctx.destination)
+   s.start(ctx.currentTime+at)
+  }
+  impact(.003,2093,.38,.067)
+  impact(.046,623,.76,.085)
+  if(connected){impact(.106,1820,.24,.042);impact(.227,566,.54,.11)}
+ }catch{sfx=false;setSound();$('sound').style.display='none'}
+}
+function setSound(){
+ $('sound').setAttribute('aria-pressed',String(sfx))
+ $('sound').querySelector('span').textContent=sfx?'Sound on':'Sound off'
+ $('speaker').setAttribute('d',sfx?'M16 9q3 3 0 6m3-9q6 6 0 12':'m16 9 6 6m0-6-6 6')
+}
+function shine(){
+ const node=story[route[route.length-1]]
+ for(let i=1;i<=8;i++)$('floor'+i).setAttribute('opacity',node.lit.includes(i)?1:0)
+}
+function go(key){
+ if(key==='again')route.splice(1)
+ else if(key==='back'){if(route.length>1)route.pop()}
+ else route.push(key)
+ busy=false;draw(true)
+}
+function draw(advance=false){
+ const node=story[route[route.length-1]]
+ if(node.end)remember(node.end)
+ const joins=node.end?[['↺','Take the first call again','again'],['↶','Change the last connection','back']]:node.go
+ $('back').disabled=route.length===1
+ $('clock').textContent=node.at
+ $('stage').textContent=node.end?'Ending 0'+node.end+' of 06':'Connection 0'+route.length+' of 03'
+ $('steps').innerHTML=[1,2,3].map(i=>'<i class="'+(i<=route.length?'full':'')+'"></i>').join('')
+ $('title').textContent=node.t
+ $('lead').textContent=node.lead
+ $('source').textContent=node.from+'  /  '+node.room
+ $('line').textContent='“'+node.voice+'”'
+ $('after').textContent=route.includes('broadcast')&&node.end===1?'Off the air, you and Inez make a pact to protect her son.':route.includes('privateWife')&&node.end===2?'This time, you ask Inez what the hotel cost her.':route.includes('signature')&&node.end===4?'Daniel’s own voice put a hundred and sixteen witnesses in your corner.':node.after||''
+ $('hint').textContent=node.end?'End of episode · '+endings.size+' of 6 endings found':route.length===1?'Which line do you connect?':route.length===2?'Choose your next move':'One last connection'
+ $('opts').replaceChildren()
+ for(const [code,text,dest]of joins){
+  const b=document.createElement('button')
+  b.type='button';b.className='opt'
+  b.innerHTML='<span class="socket" aria-hidden="true"></span><small aria-hidden="true"></small><span class="answer"></span><span class="arrow" aria-hidden="true">→</span>'
+  b.querySelector('small').textContent=code
+  b.querySelector('.answer').textContent=text
+  b.addEventListener('click',()=>{
+   if(busy)return
+   busy=true;clickSound(true)
+   b.classList.add('patched')
+   if(reduce.matches)go(dest)
+   else window.setTimeout(()=>go(dest),211)
+  })
+  $('opts').appendChild(b)
+ }
+ shine()
+ $('dots').setAttribute('aria-label',endings.size+' of 6 endings found')
+ $('dots').innerHTML='<span class="archive">Endings '+endings.size+'/6</span>'+[1,2,3,4,5,6].map(i=>'<i class="'+(endings.has(i)?'seen':'')+'"></i>').join('')
+ if(advance){
+  $('notice').focus({preventScroll:true})
+  if(window.scrollY>12)window.scrollTo({top:0,behavior:'instant'})
+  if(!reduce.matches){$('page').classList.remove('storyIn');$('page').getBoundingClientRect();$('page').classList.add('storyIn')}
+ }
+}
+$('back').addEventListener('click',()=>{if(!busy&&route.length>1){clickSound();go('back')}})
+$('sound').addEventListener('click',()=>{sfx=!sfx;setSound();clickSound()})
+small.addEventListener('change',()=>{postcard();shine()})
+postcard()
+draw()
+</script>
+</body>
+</html>
