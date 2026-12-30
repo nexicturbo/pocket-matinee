@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Matinee · TurboNexic</title>
+<meta name="description" content="Open a suitcase and ride a little red train through the mountains. Watch a 12-second animation, explore its 288 frames and play two original games.">
+<meta name="theme-color" content="#fff5df">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="art/Fraunces.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="art/geist.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Pocket Matinee · TurboNexic">
+<meta property="og:type" content="video.other">
+<meta property="og:image" content="https://nexicturbo.github.io/pocket-matinee/art/poster.jpg">
+<meta property="og:description" content="A 12-second film in a suitcase. Explore a pocket-sized alpine railway, frame by frame.">
+<link rel="stylesheet" href="show.css">
+<script defer src="show.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="up" viewBox="0 0 20 20"><path d="M4 16 16 4M4 4h12v12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="triangle" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3.2L21 11Q22.7 12 21 13L8 20.8Q6 22 6 20Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z" fill="currentColor"/></symbol>
+</defs></svg>
+<header class="wrap">
+<a class="brand" href="#watch" aria-label="TurboNexic home"><img alt="" src="mark.svg" width="31" height="31">TurboNexic</a>
+<nav aria-label="Jump to"><a href="#watch">Film</a><a href="#games">Games</a><a href="#shop">Shop</a></nav>
+</header>
+<main>
+<section class="hero wrap" id="watch" aria-labelledby="name">
+ <div class="intro">
+  <div class="label"><span class="iris"></span>Now showing&nbsp; / &nbsp;12 seconds</div>
+  <h1 id="name">Pocket<br><i>Matinee</i></h1>
+  <p>A train, two balloons and a tiny mountain town. It all fits in one suitcase.</p>
+  <div class="actions enhanced" hidden>
+   <button id="start" type="button"><svg aria-hidden="true"><use href="#triangle"/></svg><span>Play film</span></button>
+   <button id="again" type="button" title="Replay from the first frame">Replay</button>
+  </div>
+ </div>
+ <figure class="theatre">
+  <div class="window">
+   <video controls playsinline loop preload="metadata" poster="art/poster.jpg" aria-label="Pocket Matinee, an animated pop-up world with music and sound effects" aria-describedby="description" width="720" height="1280">
+    <source src="art/matinee.mp4" type="video/mp4">
+    <source src="art/matinee.webm" type="video/webm">
+    <a href="art/matinee.mp4">Watch the MP4</a>
+   </video>
+   <div class="filmctrl enhanced" hidden>
+     <div class="toprow"><span id="counter">00:00</span><span> / 00:12</span><button type="button" id="sound" aria-label="Mute sound"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 10h5l6-5v16l-6-5H2Z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path class="on" d="M17 9q4 4 0 8M20 5q8 8 0 16"/><path class="off" d="m17 10 6 6m-6 0 6-6"/></g></svg></button><button type="button" id="expand" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M9 20H4v-5m16 0v5h-5" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></button></div>
+     <input type="range" id="scrub" aria-label="Film frame" min="0" max="287" step="1" value="0">
+   </div>
+   <button class="over enhanced" type="button" aria-label="Play film in player" hidden><svg aria-hidden="true"><use href="#triangle"/></svg></button>
+  </div>
+  <figcaption>3D animation <span>✳</span> 24 frames per second</figcaption>
+ </figure>
+ <div class="timeline enhanced" hidden>
+  <div class="meta"><span>Jump to a frame</span><output id="n" for="scrub">001 / 288</output></div>
+  <div class="cuts">
+   <button type="button" data-n="2"><img src="art/0002.jpg" width="110" height="110" alt="">Click</button>
+   <button type="button" data-n="83"><img src="art/0083.jpg" width="110" height="110" alt="">Unfold</button>
+   <button type="button" data-n="130"><img src="art/0130.jpg" width="110" height="110" alt="">Roll</button>
+   <button type="button" data-n="178"><img src="art/0178.jpg" width="110" height="110" alt="">Float</button>
+   <button type="button" data-n="243"><img src="art/0243.jpg" width="110" height="110" alt="">Pack</button>
+  </div>
+ </div>
+ <details><summary>About the film</summary><p id="description">Brass latches snap open. The lid becomes a sky, mountains fold upright and a little red train crosses a viaduct. Two striped balloons rise on thin brass rods before it all folds back into a closed case.</p><p>The camera follows a single 3D scene built in Three.js. The wheel speed, hinges and brass rods all run on one clock. An instrumental score, paper rustles and wooden clicks carry the story. There’s no spoken dialogue.</p><a href="art/matinee.mp4">Watch the MP4 <svg><use href="#up"/></svg></a></details>
+ <span role="status" id="error"></span>
+</section>
+<div class="dark">
+ <section class="wrap" id="games" aria-labelledby="play">
+  <div class="row"><h2 id="play">Tiny <i>games</i></h2><span class="label">Free to play&nbsp; / &nbsp;Browser</span></div>
+  <div class="games">
+   <a href="https://turbonexic.itch.io/quack-cab"><img src="art/Quack-Cab-Cover.png" loading="lazy" alt="A duck at the wheel of an orange cab"><h3>Quack Cab <svg aria-hidden="true"><use href="#up"/></svg></h3><p>Pick up 30 passengers on ten seaside routes.</p></a>
+   <a href="https://turbonexic.itch.io/one-more-chime"><img src="art/One-More-Chime.png" loading="lazy" alt="Three owls and a pair of golden bells"><h3>One More Chime <svg aria-hidden="true"><use href="#up"/></svg></h3><p>Ring the bells before the clock runs out.</p></a>
+  </div>
+ </section>
+</div>
+<section class="wrap shop" id="shop" aria-labelledby="tool">
+ <a class="cover" aria-label="See LeafOrder on Gumroad" href="https://turbonexic.gumroad.com/l/leaforder"><img src="art/LeafOrder-cover.png" alt="LeafOrder book file preview" loading="lazy"></a>
+ <div><div class="label">Studio shop&nbsp; / &nbsp;Book production</div><h2 id="tool">LeafOrder</h2><p>Check page numbers, catch missing artwork and assemble a print-ready coloring book interior on your computer.</p>
+ <a class="cta" href="https://turbonexic.gumroad.com/l/leaforder">View on Gumroad · $119 <svg aria-hidden="true"><use href="#up"/></svg></a></div>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#watch"><img src="mark.svg" alt="" height="26" width="26">TurboNexic</a><a href="https://turbonexic-studio.nexicturbo.chatgpt.site/">More studio projects <svg aria-hidden="true"><use href="#up"/></svg></a></footer>
+</body>
+</html>
