@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiet Hours · TurboNexic</title>
+<meta name="description" content="A 26-second comedy about the world's loudest quiet mode. Original 2D character animation, interface design and sound effects by TurboNexic.">
+<meta name="theme-color" content="#f8f6f1">
+<link rel="icon" type="image/svg+xml" href="../mark.svg">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Quiet Hours · TurboNexic">
+<meta property="og:description" content="He put his phone on Do Not Disturb. His phone has a question.">
+<meta property="og:image" content="https://nexicturbo.github.io/pocket-matinee/quiet/poster.jpg">
+<link rel="preload" href="../art/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../art/FrauncesI.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Geist;src:url('../art/geist.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url('../art/Fraunces.ttf');font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url('../art/FrauncesI.ttf');font-style:italic;font-weight:100 900;font-display:swap}
+@font-face{font-family:Plex;src:url('../art/plex.woff2');font-display:swap}
+:root{--paper:#f8f6f1;--ink:#201d29;--purple:#5142b6;--rule:#cdc8c1;--gold:#ffbb42}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Geist,Arial,sans-serif;line-height:1.47}
+header,footer,.above,nav,.brand,.specs,.stars{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:22px}
+header{min-height:69px;border-bottom:1px solid var(--rule)}
+.brand{font-weight:750;font-size:20px;gap:.52em;letter-spacing:-.8px}
+nav{gap:clamp(13px,3vw,38px);font-size:14px;font-weight:560}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:var(--purple);text-decoration:underline;text-underline-offset:.26em}
+:focus-visible{outline:3px solid #7652d9;outline-offset:5px}
+.w{width:min(92vw,1240px);margin:auto}
+main{max-width:1070px;width:min(92vw, max(770px,124vh));margin:0 auto}
+.above{justify-content:space-between;gap:18px;margin:clamp(24px,4vh,53px) 0 24px;align-items:flex-end}
+.specs,small,time{font:600 12px Plex,monospace;letter-spacing:.047em;text-transform:uppercase}
+.specs{gap:12px;color:var(--purple);margin:0 0 .8rem}
+.specs:before{content:"";border-radius:50%;height:14px;width:14px;display:block;box-shadow:inset 5px -2px 0;background:transparent;transform:rotate(-29deg)}
+h1{font:550 clamp(56px,min(8vw,9.73vh),108px)/.95 Fraunces,Georgia,serif;letter-spacing:-.063em;margin:0}
+i{font-style:italic;font-weight:490;color:var(--purple)}
+.above p{font-size:clamp(16px,1.9vw,20px);line-height:1.35;margin:0 0 .19em;width:17.35em;max-width:45%;letter-spacing:-.02em}
+.screen{position:relative;width:100%;aspect-ratio:16/9;background:var(--ink);border-radius:15px;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+video{width:100%;height:100%;display:block;border-radius:12px;object-fit:contain}
+video:fullscreen{border-radius:0;background:black}
+button,summary{font:inherit;color:inherit;cursor:pointer}
+button{appearance:none;background:none;border:0;border-radius:0}
+#go{position:absolute;left:49%;top:25%;transform:translate(-50%,-50%);padding:.75em 1.31em .75em 1em;border-radius:50px;border:2px solid;box-shadow:0 4px 0 var(--ink);font-weight:730;background:var(--gold);font-size:clamp(16px,2.12vw,22px);line-height:1;white-space:nowrap}
+#go:hover{background:white}
+#go:active{box-shadow:none;top:calc(25% + 4px)}
+#go svg{vertical-align:-.14em;margin-right:.36em;height:1em;width:1em}
+.cues:not([hidden]){display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0 0;gap:8px}
+.cues button{padding:13px 0 11px;text-align:left;font-size:clamp(14px,1.48vw,17px);font-weight:600;border-top:2px solid var(--rule)}
+time{display:block;margin:0 0 4px;color:var(--purple)}
+.cues button:hover,.cues [aria-current=true]{color:var(--purple);border-color:currentColor}
+.notes{margin:23px auto 54px;border-top:1px solid var(--rule);padding-top:23px;display:flex;gap:35px;align-items:start}
+.notes p{margin:0}
+.notes>p{flex:1;max-width:47ch}
+details{width:47%;margin-left:auto}
+summary{font-weight:640;list-style:none;color:var(--purple)}
+summary:before{content:"+";margin-right:9px}
+details[open] summary:before{content:"−"}
+details p{padding-top:10px}
+footer{border-top:1px solid var(--rule);padding:26px 0;font-size:14px;flex-wrap:wrap}
+footer a{text-decoration:underline;text-underline-offset:.24em}
+[hidden]{display:none}
+@media(max-width:710px){
+  header{min-height:60px;gap:5px}
+  .brand{font-size:17px}.brand img{width:24px;height:24px}
+  nav{font-size:13px;gap:14px}
+  .above{display:block;margin-bottom:20px}
+  .above p{max-width:100%;width:auto;font-size:16px;margin-top:14px}
+  .specs{font-size:11px;margin-bottom:.59rem}
+  h1{font-size:clamp(42px,13.1vw,78px)}
+  .cues:not([hidden]){grid-template-columns:repeat(2,1fr);gap:6px 14px}
+  .cues button{font-size:15px;padding:9px 0}
+  time{display:inline;font-size:11px;margin-right:6px}
+  .notes{display:block;margin:17px auto 37px;font-size:15px}
+  details{width:100%;padding-top:17px}
+  .screen{border-radius:10px;border-width:2px;box-shadow:0 3px 0 var(--ink)}
+  video{border-radius:8px}footer{font-size:13px;gap:11px}
+  #go{padding:.715em 1.06em}
+}
+@media(max-width:440px){nav a:first-child{display:none}}
+</style></head>
+<body>
+<header class="w"><a class="brand" href="../"><img width="30" height="30" src="../mark.svg" alt="">TurboNexic</a>
+<nav aria-label="More shorts"><a href="../">Pocket Matinee</a><a href="../dave/">Don’t Tell Dave ↗</a></nav></header>
+<main>
+<div class="above">
+<div><div class="specs">2D comedy &nbsp;/&nbsp; 26 seconds</div><h1>Quiet <i>Hours</i></h1></div>
+<p>He put his phone on Do Not Disturb. His phone has a question.</p></div>
+<div class="screen">
+<video aria-label="Quiet Hours, a short comedy told through animated notifications and sound effects" controls playsinline preload="metadata" poster="poster.jpg">
+<source src="quiet.mp4" type="video/mp4"><source src="quiet.webm" type="video/webm">
+<track default kind="captions" srclang="en" src="sounds.vtt" label="English sound cues">
+<a href="quiet.mp4">Open MP4</a>
+</video>
+<button type="button" id="go" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2Q5 1 7 2L22 11Q23 12 22 13L7 22Q5 23 5 22Z"/></svg><span>Play short</span></button>
+</div>
+<div class="cues" role="group" aria-label="Jump to scene" hidden>
+<button type="button" data-at="0"><time>00:00</time>The group chat</button>
+<button type="button" data-at="4"><time>00:04</time>Quiet mode</button>
+<button type="button" data-at="9"><time>00:09</time>The visitor</button>
+<button type="button" data-at="16"><time>00:16</time>The survey</button>
+</div>
+<div class="notes">
+<p>Every frame is drawn in JavaScript. The notification walks on two jointed legs. Its shoes squeak at each step.</p>
+<details><summary>Read the scene description</summary>
+<p>At 11:58 pm, Mia sends a message, deletes it, then sends eighteen more. A man in bed turns on Do Not Disturb until eight and falls asleep.</p>
+<p>A notification tiptoes over to his bed. It chimes to announce that notifications are silenced. Then it asks how he’s enjoying the silence.</p>
+<p>He taps one star. The phone thanks him and sends him a receipt. One more alert tells him he has mail.</p>
+</details>
+</div></main>
+<footer class="w"><small>© TurboNexic</small><a href="../hold/">Play Hold for the Bride ↗</a></footer>
+<script>
+const vid=document.querySelector('video'),btn=document.querySelector('#go'),tabs=document.querySelector('.cues'),jumps=[...tabs.children]
+vid.controls=false
+btn.hidden=false
+tabs.hidden=false
+function jump(t){
+ vid.controls=true
+ if(t>=0)vid.currentTime=t
+ const promise=vid.play()
+ if(promise)promise.catch(()=>{vid.controls=true;btn.hidden=true})
+}
+btn.addEventListener('click',()=>jump(0))
+vid.addEventListener('click',()=>{if(!vid.controls)jump(0)})
+vid.addEventListener('play',()=>{btn.hidden=true;vid.controls=true})
+vid.addEventListener('ended',()=>{btn.querySelector('span').textContent='Replay';btn.hidden=false;vid.controls=false})
+vid.addEventListener('error',()=>{btn.hidden=true;vid.controls=true})
+for(const b of jumps)b.addEventListener('click',()=>jump(+b.dataset.at))
+function where(){
+ const n=jumps.filter(x=>+x.dataset.at<=vid.currentTime).pop()
+ for(const b of jumps)b.setAttribute('aria-current',b===n?'true':'false')
+}
+vid.addEventListener('timeupdate',where);where()
+</script></body></html>
