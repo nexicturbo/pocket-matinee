@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Henderson Mejia · Animation and visual effects</title>
+<meta name="description" content="Four short shots with sound. Watch a swarm dodge a golf ball, step through a photo finish or try the effects layers yourself.">
+<meta name="theme-color" content="#f6f4ed">
+<meta property="og:title" content="Henderson Mejia · Selected motion work">
+<meta property="og:image" content="https://nexicturbo.github.io/pocket-matinee/shots/hornets.jpg">
+<meta property="og:description" content="Four shorts and their working layers, from 139 hornets on a putting green to an eight-hundredths photo finish.">
+<meta property="og:type" content="website">
+<link rel="icon" href="iris.svg">
+<link rel="preload" href="../art/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../art/FrauncesI.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="shots.css">
+<script defer src="shots.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="go" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8Z" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="wrap">
+ <a class="brand" href="../"><img src="iris.svg" width="39" height="39" alt="">Henderson Mejia</a>
+ <span class="work tag">Animation &amp; visual effects</span>
+ <a class="studio" href="../">Studio <svg aria-hidden="true"><use href="#out"/></svg></a>
+</header>
+<main>
+<section class="wrap" aria-labelledby="title">
+ <div class="lead">
+  <div class="screen">
+   <video id="film" controls playsinline preload="none" width="1600" height="900" poster="hornets.jpg" aria-label="Hornets, an 11-second creature animation" aria-describedby="summary">
+    <a href="swarm.mp4">Watch Hornets</a>
+   </video>
+   <button class="launch" id="play" hidden aria-label="Play Hornets"><svg aria-hidden="true"><use href="#go"/></svg><span>Play</span><small>00:11</small></button>
+   <span class="fail" role="status" hidden>Playback unavailable. <a href="swarm.mp4">Open the MP4</a></span>
+  </div>
+  <div class="leadcopy">
+   <div class="eyebrow tag"><b id="num">01</b><span id="role">Creature animation</span></div>
+   <h1 id="title">Hornets</h1>
+   <p id="summary">A scout lands on a golf ball. Seconds later, 139 hornets cross the green. Six break away just as the ball comes through.</p>
+   <a class="jump" href="#bench"><span id="inspect">Try the swarm layers</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+   <div class="spec"><span id="runtime">11 sec</span><span id="format">16:9</span><span id="tool">Blender</span></div>
+  </div>
+ </div>
+ <nav aria-label="Select a film" class="cuts">
+  <a href="#swarm" aria-current="true" data-select="swarm"><img alt="" width="512" height="288" src="swarm-thumb.webp"><span>Hornets</span><time datetime="PT11S">00:11</time></a>
+  <a href="#cargo" data-select="cargo"><img alt="" width="512" height="288" src="cargo-thumb.webp"><span>Cargo</span><time datetime="PT10S">00:10</time></a>
+  <a href="#race" data-select="race"><img alt="" width="512" height="288" src="race-thumb.webp"><span>By a Nose</span><time datetime="PT18S">00:18</time></a>
+  <a href="#train" data-select="train"><img alt="" width="512" height="288" src="train-thumb.webp"><span>Pocket Matinee</span><time datetime="PT12S">00:12</time></a>
+ </nav>
+ <noscript><p>Direct video links <a href="swarm.mp4">Hornets</a>, <a href="cargo.mp4">Cargo</a>, <a href="race.mp4">By a Nose</a>, <a href="../art/matinee.mp4">Pocket Matinee</a>.</p></noscript>
+</section>
+<div class="worktop" id="bench">
+<section class="wrap station" data-shot="swarm" aria-labelledby="swarm-heading">
+ <div class="benchcopy">
+  <p class="tag">Shot 02 &nbsp; / &nbsp; Frame 33</p>
+  <h2 id="swarm-heading">Build the <i>swarm</i></h2>
+  <p>The flag separates the far group from the two nearer passes. Switch each pass on or off to see which hornets fly behind the pin.</p>
+  <fieldset id="passes">
+   <legend class="sr">Visible flight paths</legend>
+   <label><input type="checkbox" checked data-layer="fg" value="10"><span>Foreground</span><small>10</small></label>
+   <label><input type="checkbox" checked data-layer="mg" value="46"><span>Midground</span><small>46</small></label>
+   <label><input type="checkbox" checked data-layer="bg" value="83"><span>Background</span><small>83</small></label>
+  </fieldset>
+  <div class="mixfoot"><output id="total" aria-live="polite">139 flight paths</output><button id="invert" type="button">Clear all</button></div>
+ </div>
+ <figure class="compare" aria-label="A still of the putting green with three independently rendered insect passes.">
+  <img src="course.webp" alt="Green turf and a red windmill" width="1248" height="702" loading="lazy">
+  <img id="bg" src="bg.webp" loading="lazy" alt="">
+  <img src="pin.webp" loading="lazy" alt="The flag over hole seven">
+  <img id="mg" src="mg.webp" loading="lazy" alt="">
+  <img id="fg" src="fg.webp" loading="lazy" alt="">
+ </figure>
+</section>
+<section class="wrap station" data-shot="cargo" aria-labelledby="cargo-heading" hidden>
+ <div class="benchcopy">
+  <p class="tag">Shot 01 &nbsp; / &nbsp; Frame 79</p>
+  <h2 id="cargo-heading">Set the <i>clock</i></h2>
+  <p>Drag across the display to compare the two frames. The replacement digits follow the angle of the glass and cast a soft green glow onto the bezel.</p>
+  <label class="tag" for="wipe">Reveal the test plate</label>
+  <input type="range" min="0" max="100" step="1" id="wipe" value="48">
+  <div class="mixfoot"><button data-wipe="0">Composite</button><button data-wipe="100">Test plate</button></div>
+ </div>
+ <figure class="compare wipe" aria-label="The original recorder display and its tracked replacement.">
+  <img src="burn.webp" alt="Time display after replacement" width="1344" height="756" loading="lazy">
+  <img id="plate" src="clean.webp" alt="Recorder with zeros before compositing" loading="lazy">
+  <span id="blade"></span>
+ </figure>
+</section>
+<section class="wrap station" data-shot="race" aria-labelledby="race-heading" hidden>
+ <div class="benchcopy">
+  <p class="tag">Race data &nbsp; / &nbsp; 24 fps</p>
+  <h2 id="race-heading">Call the <i>finish</i></h2>
+  <p>The helicopter takes the lead in the turn. The boat pulls even on the straight. Both speeds come from their simulated paths.</p>
+  <p>The overhead camera slows the action to 29.4% of full speed. Seven frames separate the nose marks in the edit. The gap on the race clock is 0.080 seconds.</p>
+ </div>
+ <div class="pairs">
+  <figure><img loading="lazy" src="race341.webp" alt="Boat reaches the checked line"><figcaption>Boat &nbsp; 13.121 s</figcaption></figure>
+  <figure><img loading="lazy" src="race348.webp" alt="Helicopter nose at the line"><figcaption>Helicopter &nbsp; 13.201 s</figcaption></figure>
+ </div>
+</section>
+<section class="wrap station" data-shot="train" aria-labelledby="train-heading" hidden>
+ <div class="benchcopy">
+  <p class="tag">One shot &nbsp; / &nbsp; 288 frames</p>
+  <h2 id="train-heading">Pack the <i>valley</i></h2>
+  <p>The lid becomes the sky. Paper hills swing upright on hinges, balloons lift on thin rods and the train takes a trip across the case.</p>
+  <a href="../#watch" class="jump">Explore frame by frame <svg aria-hidden="true"><use href="#out"/></svg></a>
+ </div>
+ <div class="pairs">
+  <figure><img src="../art/0083.jpg" alt="A view of the mountain railway as it opens" loading="lazy"><figcaption>Frame 084</figcaption></figure>
+  <figure><img src="../art/0178.jpg" alt="Balloons above the rail bridge" loading="lazy"><figcaption>Frame 179</figcaption></figure>
+ </div>
+</section>
+</div>
+</main>
+<footer class="wrap"><span>© Henderson Mejia</span><span>Original studies &nbsp; · &nbsp; 24 fps</span><a href="../">TurboNexic <svg aria-hidden="true"><use href="#out"/></svg></a></footer>
+</body>
+</html>
