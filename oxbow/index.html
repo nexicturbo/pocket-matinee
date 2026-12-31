@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f4e9">
+<meta name="description" content="One airport road, two state crossings. A 50-second geography sequence with a moving route map, historical sources and a shot-by-shot rights workbook.">
+<title>The detour through Iowa • Pocket Matinee</title>
+<link rel="stylesheet" href="river.css">
+<script defer src="lines.js"></script><script defer src="sheet.js"></script><script defer src="atlas.js"></script>
+</head>
+<body>
+<a class="jump" href="#log">Skip to the shot list</a>
+<header><a class="word" href="../"><svg aria-hidden="true" width="38" height="34" viewBox="0 0 38 34"><path fill="none" stroke="currentColor" stroke-width="4" d="M2 29 V7 L13 3 L25 7 L36 3 V25 L25 29 L13 25Z M13 3 V25 M25 7 V29"/></svg>Pocket Matinee</a>
+<nav aria-label="Page"><a href="#bend">The cutoff</a><a href="#log">Shot list</a><a href="Carter-Lake.xlsx" download>Workbook ↓</a></nav></header>
+<main>
+<section class="open">
+<div class="intro"><p class="over"><span class="dot"></span> Field notes &nbsp; / &nbsp; 01 &nbsp; Geography</p>
+<h1>The detour <br>through <em>Iowa.</em></h1>
+<p class="dek">You’re driving from Omaha to its airport. How can you cross a state line twice without crossing the Missouri River?</p>
+<p class="author">Visual research and cartography by <strong>TurboNexic</strong></p>
+<div class="ctas"><a class="solid" href="#log">View the shot list <b>↓</b></a><a class="under" href="Carter-Lake.xlsx" download>Download XLSX</a></div>
+<p class="tag">50 seconds &nbsp; / &nbsp; 6 shots &nbsp; / &nbsp; 1 alternate</p>
+</div>
+<figure class="panel" id="map">
+<svg id="street" viewBox="0 0 1100 828" role="img" aria-labelledby="st st2">
+<title id="st">Abbott Drive from Omaha through Carter Lake to Eppley Airfield</title>
+<desc id="st2">The highlighted road enters Iowa west of the Missouri, then returns to Nebraska by the airport. The dashed line marks the state boundary.</desc>
+<defs>
+<pattern id="grid" width="126" height="126" patternUnits="userSpaceOnUse"><path d="M0 126V0H126" stroke="#fcf8de" stroke-opacity=".10" stroke-width="1.4" fill="none"/></pattern>
+<pattern id="grain" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(27)"><path d="M0 0v8" stroke="#f7e58e" stroke-opacity=".14" stroke-width="2"/></pattern>
+<path id="rivertext" d="M721 679 Q1039 587 1072 338" />
+</defs>
+<rect width="1100" height="828" fill="#13333a"/>
+<path data-g="iowa" fill="#665b38"/><path data-g="iowa" fill="url(#grain)"/>
+<rect width="1100" height="828" fill="url(#grid)"/>
+<g fill="#49949c"><path data-g="ponds" opacity=".6"/><path data-g="river" stroke="#6fb3bb" stroke-width="3"/><path data-g="lake" stroke="#6fb3bb" stroke-width="3"/></g>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path data-g="streets" stroke="#ebf4d7" opacity=".18" stroke-width="2"/>
+<path data-g="arteries" stroke="#edf4da" opacity=".34" stroke-width="3.6"/>
+<path data-g="line" stroke="#ffd477" stroke-width="4" stroke-dasharray="9 9"/>
+<path data-g="route" stroke="#132f36" stroke-width="20"/>
+<path id="trace" data-g="route" stroke="#fb8762" stroke-width="11"/>
+<path id="driven" data-g="route" stroke="#fff5d9" stroke-width="9"/>
+<circle cx="387.8" cy="678.9" r="11" stroke="#ff8865" stroke-width="6" fill="#15373c"/>
+<circle cx="698" cy="307.5" r="11" stroke="#ff8865" stroke-width="6" fill="#15373c"/>
+</g>
+<g class="maplabel">
+<text x="83" y="522" class="city">Omaha</text>
+<text x="88" y="559" class="state">NEBRASKA</text>
+<text x="516" y="416" text-anchor="middle" class="city tiny">Carter</text><text x="516" y="454" text-anchor="middle" class="city tiny">Lake</text>
+<text x="516" y="491" text-anchor="middle" class="state" fill="#ffe099">IOWA</text>
+<text x="876" y="750" class="state" fill="#ffe099">IOWA</text>
+<text x="515" y="153" text-anchor="middle" class="waterlabel">Carter Lake</text>
+<text class="waterlabel"><textPath href="#rivertext" startOffset="12%">Missouri River</textPath></text>
+<text x="803" y="340" text-anchor="middle" class="airport">Eppley</text><text x="803" y="372" text-anchor="middle" class="airport">Airfield</text>
+<text x="803" y="407" text-anchor="middle" class="state">NE</text>
+<path fill="currentColor" transform="translate(800 255) rotate(24) scale(1.3)" d="M0-30Q4-28 4-18L4-6L24 8L24 13L4 7L3 23L9 28L9 31L0 29L-9 31L-9 28L-3 23L-4 7L-24 13L-24 8L-4-6L-4-18Q-4-28 0-30"/>
+<text x="345" y="705" class="road" text-anchor="end">Abbott Dr</text>
+<g transform="translate(42,43)" class="compass"><path d="M18 8L34 59L18 50L2 59Z" fill="#f8f5e9"/><text x="18" y="90" text-anchor="middle">N</text></g>
+<g transform="translate(49,777)"><path d="M0 -12V0H126V-12M63 0V-7" stroke="currentColor" stroke-width="3" fill="none"/><text x="143" y="3" class="scale">1 km</text></g>
+</g>
+<g id="car"><circle r="28" fill="#ff8158" opacity=".25"/><circle r="14" fill="#fd784f" stroke="#fffbe6" stroke-width="6"/></g></svg>
+<div class="playline"><button id="play" type="button" aria-label="Play the airport route"><span aria-hidden="true">▶</span> <span>Play route</span></button>
+<input id="progress" type="range" min="0" max="1000" step="1" value="0" aria-label="Route progress">
+<output id="state" for="progress">Omaha, NE</output></div>
+<figcaption><span><i class="key roadkey"></i>Drive</span><span><i class="key borderkey"></i>State line</span><span><i class="key waterkey"></i>Water</span><a href="#notes">Map sources ↓</a></figcaption>
+</figure>
+</section>
+<section class="bend" id="bend">
+<div class="history"><p class="over">03 &nbsp; / &nbsp; The cutoff &nbsp; • &nbsp; 00:15–00:23</p><h2>The river moved. <br>The line stayed.</h2>
+<p>In 1877, floodwater cut across the neck of a bend. About 1,300 acres of Iowa suddenly lay on the west side of the Missouri. The old bend left a horseshoe of water behind.</p>
+<p>The Supreme Court held in 1892 that the sudden change left the border in the old channel. The 1943 compact preserved the exception at Carter Lake.</p>
+<p class="sources"><a href="https://www.legis.iowa.gov/docs/publications/TB/1387194.pdf#page=3">Iowa history, pp. 3–5 ↗</a><a href="https://www.govinfo.gov/content/pkg/USREPORTS-143/pdf/USREPORTS-143-359.pdf#page=12">Court opinion, p. 370 ↗</a></p>
+</div>
+<figure class="sketch">
+<svg viewBox="0 0 640 389" role="img" aria-labelledby="sb sb2">
+<title id="sb">A sudden river cutoff shown in a simplified diagram</title><desc id="sb2">A circular bend separates from the river as water takes a shortcut. The land marker stays on the other side of the water while the dashed boundary stays in place.</desc>
+<defs>
+<path id="loop" d="M453 -26 C486 63 428 104 395 157 C333 10 93 23 93 190 C93 359 330 371 395 235 C422 292 483 316 458 423"/>
+<path id="cutline" d="M453 -26 C486 63 428 104 395 157 Q377 195 395 235 C422 292 483 316 458 423"/>
+</defs>
+<rect width="640" height="389" fill="#eae7d7"/>
+<path d="M453 -26 C486 63 428 104 395 157 C333 10 93 23 93 190 C93 359 330 371 395 235 C422 292 483 316 458 423H670V-26Z" fill="#e9cf8e" />
+<use href="#loop" stroke="#3b868d" stroke-width="37" fill="none" stroke-linecap="round" id="oldwater"/>
+<use href="#loop" id="still" stroke="#3b868d" stroke-width="37" stroke-dasharray="0 253 663 490" fill="none" stroke-linecap="round"/>
+<use href="#cutline" stroke="#3b868d" stroke-width="37" fill="none" stroke-linecap="round" id="fastwater"/>
+<use href="#loop" stroke="#143e42" stroke-dasharray="7 8" stroke-width="3.5" fill="none" />
+<g fill="#13333a" class="drawtext"><circle cx="252" cy="182" r="11" fill="#ce4729" stroke="#fff9ec" stroke-width="4"/><text x="252" y="231" text-anchor="middle">Same land</text>
+<text x="62" y="66" class="abbr">NE</text><text x="538" y="66" class="abbr">IA</text></g>
+</svg>
+<div class="flip"><button type="button" id="before" aria-pressed="false">Before</button><button type="button" id="after" aria-pressed="true">After</button>
+<span>Diagram • no scale</span></div>
+</figure>
+</section>
+<section id="log">
+<div class="heading"><div><p class="over">Edit plan &nbsp; / &nbsp; 00:50</p><h2>Shot list &amp; sources</h2></div><a class="solid" href="Carter-Lake.xlsx" download>Get the workbook <b>↓</b></a></div>
+<p class="context">Open a shot for the narration, edit note, original source and usage terms. The estimate covers third-party media in a U.S. editorial cut. Production time and custom artwork are separate.</p>
+<div class="count"><span><b>06</b> Planned shots</span><span><b>$0</b> Media fees estimated</span><span><b>01</b> Alternate</span><span><b>01</b> On hold</span></div>
+<div id="shots"></div><noscript>Enable JavaScript for the map and expandable notes, or download the workbook to read the complete shot list.</noscript>
+<h3 class="alt">Outside the cut</h3><div id="reserve"></div>
+</section>
+<section id="notes"><h2>How I checked the route</h2>
+<div class="col"><p>I used U.S. Census Bureau <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">2025 TIGER/Line® data</a> for state boundaries, roads and water in Douglas and Pottawattamie counties. The line follows a section of Abbott Drive, generalized to show the corridor. Part of the road runs along the border. This map is unsuitable for navigation or parcel work.</p>
+<p>I cross-checked the route with <a href="https://law.justia.com/cases/federal/district-courts/FSupp/506/967/1654478/">the court’s description of Abbott Drive</a>, <a href="https://www2.census.gov/geo/pvs/bas/bas24maps/st31_ne/cou/c31055_douglas/BAS24C23105500000.pdf#page=11">county map sheet 10</a> and the <a href="https://www.faa.gov/flight_deck/oma">FAA airport profile</a>. The colored diagram explains the cutoff in principle. Only the street map shows modern coordinates.</p></div></section>
+</main>
+<footer><span>More work by TurboNexic</span><a href="https://drive.google.com/file/d/1SWlCHFqlW7eWL-iT27qaVFADFS0DvFfc/view?usp=sharing">Bristol to Bristol ↗</a><a href="https://drive.google.com/file/d/1qiYsS0rtKZmWRhYcEhB2pkWwcBMc5qS0/view?usp=sharing">The Wrong Frame ↗</a></footer>
+</body></html>
