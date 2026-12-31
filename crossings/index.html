@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#073c39">
+<meta name="description" content="Play four free word searches from the morning bakery to the night train. Try a hint, print the eight-page booklet or make a book of your own.">
+<title>Crossings · Four free word searches</title>
+<link rel="icon" href="../mark.svg">
+<link rel="preload" href="../art/Fraunces.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../art/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="journey.css">
+<meta property="og:title" content="Crossings · Four free word searches">
+<meta property="og:image" content="https://nexicturbo.github.io/pocket-matinee/crossings/ticket.png">
+<meta property="og:description" content="Follow a coastal train from first light to midnight. Play on screen or print four puzzles and their answer keys.">
+<script defer src="stops.js"></script>
+<script defer src="search.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="train" viewBox="0 0 36 36"><path d="M7 22V9Q8 4 18 4T29 9V22Q29 26 25 26H11Q7 26 7 22M9 10H27M18 10V17M7 17H29M13 26 7 33M23 26 29 33M10 30H26" stroke-width="2.4" fill="none" stroke="currentColor"/><path stroke-width="3.5" stroke="currentColor" d="M11 21.6H14M22 21.6H25"/></symbol>
+<symbol id="pdf" viewBox="0 0 22 22"><path d="M11 2V15M5 9L11 15L17 9M3 14V19H19V14" stroke-width="1.8" stroke="currentColor" fill="none"/></symbol>
+<symbol id="next" viewBox="0 0 22 22"><path d="M3 11H19M12 4L19 11L12 18" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+</defs></svg>
+<header><div class="container">
+ <a class="brand" href="../"><svg aria-hidden="true"><use href="#train"/></svg> Pocket Matinee</a>
+ <a class="get" href="Crossings.pdf" download><svg aria-hidden="true"><use href="#pdf"/></svg> <span>Print <span>the booklet · </span>PDF</span></a>
+</div></header>
+<main class="container">
+ <div class="mast"><div class="mobileScene" aria-hidden="true"><img src="scenes.svg" alt="" id="stamp" width="1600" height="145"></div><h1>Crossings</h1><p>Four word searches <i>along the coast</i></p></div>
+ <noscript><p>Enable JavaScript to play here, or <a href="Crossings.pdf">open the booklet and answer keys</a>.</p></noscript>
+ <nav aria-label="Select a puzzle" id="route"></nav>
+ <div id="game" hidden>
+  <article class="sheet" aria-label="Word search">
+   <div class="topline"><div><span class="count"><b id="found">0</b> / 12</span><span class="fine"> found</span></div>
+    <div id="pins" aria-hidden="true"></div>
+    <button id="zoom" aria-pressed="false">Zoom in</button>
+   </div>
+   <div id="scroll"><div id="board" role="group" tabindex="0" aria-label="Letter grid, 20 rows by 20 columns" aria-describedby="guide keyhelp">
+    <svg id="puzzle" viewBox="0 0 500 500" aria-hidden="true">
+     <g id="marked"></g><g id="preview"></g><g id="typeset"></g>
+     <rect id="cursor" x="1" y="1" width="23" height="23" rx="4" stroke="#a43f15" stroke-width="2" fill="none"/>
+    </svg>
+   </div></div>
+   <div class="paperfoot"><span id="feedback" role="status" aria-live="polite" aria-atomic="true"></span><button id="undo" hidden>Cancel</button></div>
+  </article>
+  <aside aria-label="Route card">
+   <div class="view"><img src="scenes.svg" alt="" width="1600" height="145" id="coast"></div>
+   <div class="cardtext">
+    <div class="tickethead"><span id="stop"></span><span id="difficulty"></span></div>
+    <h2 id="title"></h2><p id="intro"></p>
+    <div class="words" id="words" aria-label="Select a word for a hint"></div>
+    <div class="hintLine"><p id="tip">Pick a word for its first letter.</p>
+     <button id="hint">Hint</button></div>
+    <div class="pair"><button id="solution" aria-pressed="false">Show key</button><button id="advance"><span>Next stop</span><svg aria-hidden="true"><use href="#next"/></svg></button></div>
+   </div>
+  </aside>
+ </div>
+ <section id="instructions">
+  <h2>How to play</h2>
+  <p id="guide">Tap the first and last letters of a word, or drag between them. Words run in straight lines. Ignore spaces. Select a name in the list for a clue.</p>
+  <details><summary>Keyboard and saving</summary><p id="keyhelp">Tab to the grid. Use arrow keys to move and Enter or Space to select the two ends. Escape cancels a selection. Your progress stays in this browser when storage is available. You can replay any puzzle.</p>
+   <button id="reset">Restart this puzzle</button><p id="resetmsg" role="status"></p></details>
+ </section>
+ <section class="ad" aria-labelledby="desk">
+  <div class="edition" aria-hidden="true"><b>S</b><b>U</b><b>N</b><b>A</b><b>E</b><b>T</b><b>B</b><b>Y</b><b>A</b></div>
+  <div><div class="eyebrow">For publishers</div><h2 id="desk">Make your own word searches</h2>
+  <p>Word Search Desk produced all four grids and the <a href="Crossings.pdf">print booklet</a>. Try a list with DOUGH and SOURDOUGH and it catches the extra answer before layout. Make up to 20 editions at once, with a key for every page.</p>
+  <p class="fine">Offline desktop editor · PDF, SVG and CSV · Sell puzzles made with your own lists</p></div>
+  <a class="buy" href="https://turbonexic.gumroad.com/l/wordsearchdesk"><span>Word Search Desk<strong>$119 once</strong></span><svg aria-hidden="true"><use href="#next"/></svg></a>
+ </section>
+</main>
+<footer class="container"><span>TurboNexic &nbsp;·&nbsp; Free for personal and classroom use</span><a href="../">Pocket Matinee</a></footer>
+</body>
+</html>

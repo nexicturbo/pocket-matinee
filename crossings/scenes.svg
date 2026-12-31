@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 145">
+<defs>
+ <path id="bird" d="M-8 0Q-4 -3 0 2Q4 -3 8 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+ <path id="shine" d="M0 -7Q1 -1 6 0Q1 1 0 7Q-1 1 -6 0Q-1 -1 0 -7" fill="#fff0b1"/>
+ <g id="car">
+  <path d="M0 0H84Q90 0 90 8V26H-2V5Z" fill="#f4dec0"/>
+  <path d="M-2 16H90V26H-2Z" fill="#bf4e30"/>
+  <path d="M-2 3H89" fill="none" stroke="#1c3840" stroke-width="3"/>
+  <path d="M7 10H80" fill="none" stroke="#ffe179" stroke-width="8" stroke-dasharray="10 4"/>
+  <path d="M0 26H92" stroke="#132d38" stroke-width="4"/><circle r="4" cx="11" cy="29" fill="#132d38"/><circle r="4" cx="73" cy="29" fill="#132d38"/>
+ </g>
+ <g id="house">
+  <path d="M0 15 16 0 32 15V42H0Z" fill="#fff0b1"/><path d="M16 0H47L61 15H31Z" fill="#9e513d"/>
+  <path d="M32 15H61V42H32Z" fill="#e7a771"/><path d="M8 22H25M39 22H55" stroke="#2a5352" stroke-width="8" stroke-dasharray="5 6"/>
+ </g>
+ <g id="waves" fill="none" stroke="currentColor" stroke-linecap="round">
+  <path d="M15 86H72M44 91H93M88 86H112M130 96H182M204 99H216M258 97H307M162 105H198M305 86H375M332 91H354M390 87H393M226 90H246M3 110H34M57 123H139M168 132H193M278 115H315M336 134H371M242 121H252" stroke-width="2.5"/>
+ </g>
+</defs>
+<svg width="400" height="145" viewBox="0 0 400 145">
+ <rect width="400" height="145" fill="#f4c588"/>
+ <circle cx="119" cy="73" r="47" fill="#fff0b1"/>
+ <path fill="#dc8259" d="M0 74Q47 31 97 72L131 89 212 58 258 66 355 30 400 54V145H0Z"/>
+ <path fill="#588577" d="M0 63Q38 57 78 83T174 84Q218 53 280 89L400 42V145H0Z"/>
+ <path fill="#b3d8b9" d="M0 87H400V145H0Z"/><use xlink:href="#waves" color="#fbdf9e"/>
+ <use xlink:href="#bird" x="47" y="25" color="#803f31"/><use xlink:href="#bird" x="70" y="34" color="#803f31"/><use xlink:href="#bird" x="170" y="28" color="#803f31"/>
+ <path d="M0 109Q45 128 123 116T249 94H400V145H0Z" fill="#28584e"/>
+ <use xlink:href="#house" transform="translate(134 81) scale(.88)"/><use xlink:href="#house" x="189" y="69"/>
+ <path fill="#ffe7af" d="M243 35H387V137H243Z"/><path d="M230 39 253 10H380L400 39Z" fill="#a2422c"/>
+ <path d="M346 30V7H357V30" fill="#a2422c"/><path d="M347 4Q315 8 320 21" fill="none" stroke="#fff0b1" stroke-width="6" stroke-linecap="round"/>
+ <path d="M250 73H323V122H250ZM332 73H373V136H332Z" fill="#143c3d"/>
+ <path d="M256 80H318V111H256ZM338 81H367V104H338Z" fill="#f7b25c"/><path d="M285 80V111" stroke="#143c3d" stroke-width="4"/>
+ <path d="M237 51H391L399 73H227Z" fill="#fff5d6"/>
+ <path d="M244 51 238 73M270 51 266 73M296 51 294 73M322 51V73M348 51 350 73M374 51 378 73" fill="none" stroke="#ce5433" stroke-width="13"/>
+ <path d="M251 109Q259 96 267 109Q276 96 282 109M291 109Q305 92 317 109" fill="#aa5331" stroke="#aa5331" stroke-width="4"/>
+ <path d="M0 141Q60 125 118 130L400 138V145H0Z" fill="#123c39"/>
+</svg>
+<svg x="400" width="400" height="145" viewBox="0 0 400 145">
+ <rect width="400" height="145" fill="#a2d8d1"/><circle cx="213" cy="37" r="23" fill="#fff6cf"/>
+ <path d="M0 41Q47 21 77 48T150 62L235 79 290 67 345 47 400 56V143H0Z" fill="#589286"/>
+ <path d="M0 74H400V145H0Z" fill="#298899"/><use xlink:href="#waves" color="#f8f4c0"/>
+ <path d="M240 91 265 74 290 71 316 57 343 66 378 48 400 50V145H363L357 107 306 98Z" fill="#1b5959"/>
+ <path d="M300 72 304 27H319L326 70Z" fill="#fff4d7"/><path d="M303 39H321L322 48H302ZM304 26V13H319V26Z" fill="#c24735"/><path d="M298 13 311 5 325 13ZM297 25H326V28H297Z" fill="#133939"/>
+ <path d="M309 15H314V22H309Z" fill="#ffdb7e"/>
+ <use xlink:href="#bird" x="152" y="30" color="#16454e"/><use xlink:href="#bird" x="169" y="44" color="#16454e"/>
+ <path d="M97 87H132L126 94H102Z" fill="#aa4934"/><path d="M115 84V48L98 84ZM119 84V61L132 84Z" fill="#fff1c7"/>
+ <path d="M0 96 45 99 63 120 98 118 142 145H0ZM212 145 248 125 277 128 290 119 330 121 362 95 400 91V145Z" fill="#143e44"/>
+ <path d="M0 73 25 70 56 82 53 86 73 93 64 109 43 106 34 94 0 99Z" fill="#245c58"/>
+ <path d="M47 137Q35 109 26 113M49 130Q42 104 50 103M53 130Q59 106 75 110" fill="none" stroke="#77b57c" stroke-width="6" stroke-linecap="round"/>
+ <path d="M305 127 318 126 323 114 328 126 341 126 331 134 335 144 323 137 310 144 315 134Z" fill="#f48251"/>
+</svg>
+<svg x="800" width="400" height="145" viewBox="0 0 400 145">
+ <rect width="400" height="145" fill="#704b66"/><circle cx="70" cy="73" r="39" fill="#f98962"/>
+ <path d="M0 54H30V80H54V63H87V92H101V50H130V30H160V67H330V48H386V20H400V145H0Z" fill="#3f3b57"/>
+ <path d="M0 68H23M110 64H134M104 76H123M357 60H400M346 76H400M351 94H391M42 94H117M3 81H20" stroke="#feb669" stroke-width="4" stroke-dasharray="4 7"/>
+ <path d="M0 117H400V145H0Z" fill="#143441"/>
+ <path d="M141 127V34H337V127Z" fill="#c64f39"/><path d="M177 35V19H296V35" fill="#da6138"/>
+ <path d="M197 37V8H273V37" fill="#e6804b"/><path d="M207 40V13M235 40V7M263 40V13" stroke="#ffdf8a" stroke-width="5"/>
+ <path d="M158 46H318V123H158Z" fill="#722d3f"/><path d="M177 82H295V126H177Z" fill="#ffc771"/>
+ <path d="M190 90H218V126H190ZM253 90H281V126H253Z" fill="#493549"/><path d="M197 93H210V107H197ZM261 93H274V107H261Z" fill="#f8b65b"/>
+ <path d="M118 43H353L337 81H134Z" fill="#a52732" stroke="#1e2f3e" stroke-width="3"/>
+ <path d="M128 49H342M139 75H333" stroke="#fff4af" stroke-width="3" stroke-linecap="round" stroke-dasharray=".4 8"/>
+ <path d="M137 54H335L330 70H142Z" fill="#ffecad"/>
+ <path d="M185 62H218M254 62H289" stroke="#ac4236" stroke-width="5" stroke-dasharray="5 2"/>
+ <path d="M227 62 235 55 243 62 235 69Z" fill="#d44633"/>
+ <path d="M155 125H316L355 145H118Z" fill="#c64432"/><path d="M142 136H327M159 129H315" stroke="#f08d4c" stroke-width="3"/>
+ <use xlink:href="#shine" x="59" y="24"/><use xlink:href="#shine" x="368" y="29"/><use xlink:href="#shine" x="112" y="19"/>
+</svg>
+<svg x="1200" width="400" height="145" viewBox="0 0 400 145">
+ <rect width="400" height="145" fill="#1d4156"/>
+ <circle cx="280" cy="36" r="25" fill="#ffe1a6"/><circle cx="289" cy="28" r="22" fill="#1d4156"/>
+ <use xlink:href="#shine" x="90" y="20"/><use xlink:href="#shine" x="195" y="30"/><use xlink:href="#shine" x="30" y="35"/><use xlink:href="#shine" x="348" y="17"/><use xlink:href="#shine" x="232" y="13"/>
+ <path d="M0 56 58 28 134 72 159 55 225 86 277 76 337 40 400 69V145H0Z" fill="#32606b"/>
+ <path d="M0 43 83 88 201 66 251 91 362 83 400 55V145H0Z" fill="#143541"/>
+ <path d="M0 86H400V145H0Z" fill="#2d6770"/><use xlink:href="#waves" color="#8ebdb0"/>
+ <g transform="translate(-5 48) rotate(2)">
+  <path d="M0 32H420V41H0Z" fill="#0a2b34"/><path d="M6 33V112M95 32V105M189 30V107M284 34V101M374 33V109" stroke="#0a2b34" stroke-width="11"/>
+  <use xlink:href="#car" x="-29"/><use xlink:href="#car" x="66"/><use xlink:href="#car" x="161"/>
+  <path d="M257 0H329Q351 0 373 19V25H257Z" fill="#f7dfa9"/>
+  <path d="M257 16H368L375 24 372 26H257Z" fill="#ce5336"/>
+  <path d="M310 4H336L354 13H310Z" fill="#16404a"/>
+  <path d="M264 9H303" stroke="#ffca69" stroke-width="8" stroke-dasharray="10 5"/>
+  <path d="M372 18 420 7V35L372 22Z" fill="#ffdf93" opacity=".52"/>
+  <path d="M255 26H373" stroke="#132d38" stroke-width="4"/><circle r="4" cx="281" cy="29" fill="#132d38"/><circle r="4" cx="351" cy="29" fill="#132d38"/>
+ </g>
+ <path d="M0 105 84 119 118 141 302 140 364 115 400 107V145H0Z" fill="#0d2e32"/>
+</svg>
+</svg>

@@ -1,0 +1,283 @@
+"use strict";
+const stops = [
+ {
+  "title": "First Bake",
+  "tag": "Bakery",
+  "time": "06:30",
+  "intro": "Roll up the shutters. The first tray is out.",
+  "mode": "across",
+  "grid": "JYQILGKEPVAMXUFZDMFQXROWCBZPMKSYPSZLFSRZJXQBGSWQUSROUKSTMHQGJJVQWYHPYHRKLFUDINDNIEEIIIIESSIUEFQBEXPWMJLYEASTLIKOIIAPRONOYVMTICKAWODYUOMPAMJJVSZOEKLGCINNAMONQBCQZOSAAQNETHVWFYYOKHURNUAWPZNTAUQJESGFAZATCRUSTKMISGSJKVGLXBLLHDMPWWBFJWUXCOUOKSRQEOKXQRUQQPHRRRDUXTZTUUCSYRTWZFNGKEVROCAMVGIRUHTXPQLINGWALNLHKHUILXEDANRQGUHNIFOWOUZXHHRUSPZQPAFZHEAREAVYZZELTLWZFOEYEEFARNTGKTLTROLLINGPINWAJENSHONEYONLCIZFQGMO",
+  "paths": [
+   [
+    "APRON",
+    114,
+    118
+   ],
+   [
+    "BUTTER",
+    226,
+    326
+   ],
+   [
+    "CINNAMON",
+    148,
+    155
+   ],
+   [
+    "CRUST",
+    200,
+    204
+   ],
+   [
+    "FLOUR",
+    195,
+    275
+   ],
+   [
+    "HONEY",
+    384,
+    388
+   ],
+   [
+    "LOAF",
+    298,
+    358
+   ],
+   [
+    "PASTRY",
+    288,
+    388
+   ],
+   [
+    "ROLLING PIN",
+    368,
+    377
+   ],
+   [
+    "SOURDOUGH",
+    141,
+    301
+   ],
+   [
+    "WHISK",
+    46,
+    126
+   ],
+   [
+    "YEAST",
+    103,
+    107
+   ]
+  ]
+ },
+ {
+  "title": "Low Water",
+  "tag": "Tide pools",
+  "time": "12:15",
+  "intro": "Follow the steps down to the exposed rocks.",
+  "mode": "down",
+  "grid": "AYJBRSBYUWYRHKSIETGZNNNGWBDSMITCLPIAKNHLEXVAPVQEFUQUFRXCWDYUMAUTZEJKLOWFIWOLFVALOUNQRDFYEPKRZWEJRAMQNHQJVKNXOLAKVCHAWIZXEGRRAEYPHNPMSGGUJETCSAKHETXWPWVVQCFRIFRIPGCWGNSEQAHCGGHCXREAFSBZXKGPQCSNAILHUIGVFHQCHBWWYTNYUMVIWEPOKRZOVEYKMBUATUVNMWRRPIATXENBBHRIDKHOCPVSCMUSSELZCNXDHSSGFTEWUPMTDEBRUIDCOWJKIAKTSJNCNOASLKZEQWSHHSXAAIRNCBDSJOMJEHXAKXERPKYODFKRTVTWBARNACLERAMQFWYTBAPRHEJLHJYOUOKFBOEMHVRLMCBZMBEC",
+  "paths": [
+   [
+    "ANEMONE",
+    0,
+    120
+   ],
+   [
+    "BARNACLE",
+    352,
+    359
+   ],
+   [
+    "BLENNY",
+    247,
+    342
+   ],
+   [
+    "CRAB",
+    268,
+    325
+   ],
+   [
+    "KELP",
+    67,
+    130
+   ],
+   [
+    "LIMPET",
+    194,
+    299
+   ],
+   [
+    "MUSSEL",
+    261,
+    266
+   ],
+   [
+    "SEA HARE",
+    259,
+    373
+   ],
+   [
+    "SEA STAR",
+    264,
+    390
+   ],
+   [
+    "SHRIMP",
+    181,
+    281
+   ],
+   [
+    "SNAIL",
+    190,
+    194
+   ],
+   [
+    "URCHIN",
+    135,
+    235
+   ]
+  ]
+ },
+ {
+  "title": "House Lights",
+  "tag": "Theater",
+  "time": "19:45",
+  "intro": "A bell rings twice. Find your seat in the dark.",
+  "mode": "any",
+  "grid": "SMFIHKJMNLFSXYNBWXUJUSVXBKIIAJVPUJJGVSVCVELIYERARRQYTFNMHJXKEEUQRAMWJUIAMEWEKNLEDGFYNEVBVVZUTGRLEYGLEAOOQFRATBXGOMXOHMLFZTXKPYJLMLKITBFHCBXFUSTSJCTCJGPCURTAINBEYLVECOXOHLDAYLHGBDEWKASEIHONAWQGNHGPOEDJQIYPPMKYXPIEWRIDASCKWEVSSDBDQCPPDILRVFOUJPCCWINGSRBLHRTWGUILHRTILRSHAXZLASOBACISEMALFPQLFIHMEUPGZFJUCPUSVFTIYTEHSDSCPOYLTAONDPOLCDCNKAJEIJRKAZHOPPJXBRCPIHGMBWEJGPDHRQLXOTUECWSZEEDHAJJZLBNHPBUWSQLKUWEK",
+  "paths": [
+   [
+    "APPLAUSE",
+    188,
+    335
+   ],
+   [
+    "BALCONY",
+    87,
+    207
+   ],
+   [
+    "BOX OFFICE",
+    389,
+    221
+   ],
+   [
+    "CURTAIN",
+    151,
+    157
+   ],
+   [
+    "ENCORE",
+    178,
+    73
+   ],
+   [
+    "MARQUEE",
+    66,
+    60
+   ],
+   [
+    "ORCHESTRA",
+    368,
+    216
+   ],
+   [
+    "PLAYBILL",
+    150,
+    283
+   ],
+   [
+    "SPOTLIGHT",
+    314,
+    154
+   ],
+   [
+    "STAGE",
+    141,
+    61
+   ],
+   [
+    "USHER",
+    18,
+    94
+   ],
+   [
+    "WINGS",
+    244,
+    248
+   ]
+  ]
+ },
+ {
+  "title": "Night Local",
+  "tag": "Sleeper",
+  "time": "23:50",
+  "intro": "The last carriage rolls past the harbor.",
+  "mode": "any",
+  "grid": "JNXLGPVFPYPBTINFRIKNUPXKOAKKJJWIEIENTAFDSUJYTEXBABMTBMHIKAUCWISCEEWIFEQUOGNCZPWLRIGOFCOSTFGJYUDCCOZKKGNNNTDANIAAVKIQYHAOUWQDAOBNRCJNITZBIFINLFXUOLFMZACPSRVVKKGAKNFCEWBRAKEMANRFEIGVZFMTCEAOELNZAVEAGAMJAGHOBZRFXBDRHEYRCXUUYTYRJOOTHYSXSOTICKETXQUZQEJAQRQRGQYJRGGGANRETNALQZCQNKCCAPLBTXSZBILPHSVDIHAGCKVAPUWWBGCTLGNEAFGDUWIGUINNCNRMBSGUHUCZXJTOZLKGQELWUUDILYDQXQOSEQUIBOTXEOHDFLBDOPGQXQRDRAYJXYQWUGBXUMOI",
+  "paths": [
+   [
+    "BERTH",
+    364,
+    288
+   ],
+   [
+    "BRAKEMAN",
+    166,
+    173
+   ],
+   [
+    "CARRIAGE",
+    216,
+    69
+   ],
+   [
+    "CONDUCTOR",
+    63,
+    223
+   ],
+   [
+    "ENGINE",
+    345,
+    245
+   ],
+   [
+    "LANTERN",
+    267,
+    261
+   ],
+   [
+    "LUGGAGE",
+    352,
+    238
+   ],
+   [
+    "PLATFORM",
+    287,
+    147
+   ],
+   [
+    "SIGNAL BOX",
+    40,
+    208
+   ],
+   [
+    "TICKET",
+    234,
+    239
+   ],
+   [
+    "TIMETABLE",
+    12,
+    164
+   ],
+   [
+    "WINDOW",
+    60,
+    165
+   ]
+  ]
+ }
+];
