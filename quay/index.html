@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Late Bell · Two playable maps by TurboNexic</title>
+<meta name="description" content="Two little maps, one late harvest bell. Walk through Marigold Row and the Bellworks, or inspect the paths and tiles behind each scene.">
+<meta name="theme-color" content="#1a2128">
+<link rel="stylesheet" href="./quay.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 1h2v2h2v2h1v5l2 3H2l2-3V5h1V3h2zM6 14h4v2H6z' fill='%23f7aa4b'/%3E%3C/svg%3E">
+<script src="./atlas.js" defer></script><script src="./walk.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<a href="../" class="home"><svg width="29" height="29" viewBox="0 0 16 16" aria-hidden="true"><path fill="#fbb252" d="M7 1h2v2h2v2h1v5l2 3H2l2-3V5h1V3h2zM6 14h4v2H6z"/><path fill="#ffedb1" d="M5 6h1V5h2v2H7v2H5z"/></svg>The Late Bell</a>
+<div id="chapters" aria-label="Choose a map">
+ <button id="c0" aria-pressed="true"><span>01</span> Marigold Row</button>
+ <button id="c1" aria-pressed="false"><span>02</span> The Bellworks</button>
+</div>
+<a class="credit" href="../">TurboNexic <span>↗</span></a>
+</header>
+<section class="desk" aria-label="Playable map">
+<div id="frame">
+ <div id="inner"><canvas width="1152" height="704" tabindex="0" id="board" aria-label="Walkable map. Click a location or use arrow keys or W, A, S and D to move."></canvas></div>
+ <div id="strip">
+  <div class="where"><b aria-hidden="true">✥</b> <span id="coord">01 / 15</span></div>
+  <div class="tools">
+   <button aria-pressed="false" id="path">Route</button>
+   <button aria-pressed="false" id="tiles">Collision</button>
+   <button aria-pressed="false" id="zoom">Zoom</button>
+   <button id="reset">Reset</button>
+  </div>
+ </div>
+</div>
+<article>
+<div class="top"><p class="cap" id="part">A first visit</p><h1 id="name">Marigold Row</h1><p id="brief"></p></div>
+<div class="goals">
+ <p class="cap" id="step"></p>
+ <h2 id="task"></h2>
+ <div id="progress" aria-hidden="true"></div>
+ <button id="auto" class="go">Walk to the marker <b>→</b></button>
+</div>
+<div class="notes"><p id="hint"><b>Click a spot</b> to walk there, or move with WASD or the arrow keys. The gold marker is your next stop.</p>
+<p role="status" id="story" aria-live="polite"></p></div>
+</article>
+</section>
+<footer>
+ <div class="legend"><span><i></i> You</span><span><i></i> Next stop</span><span><i></i> Walkable</span></div>
+ <button id="inspect" aria-haspopup="dialog">See tilesets &amp; map notes <b>↗</b></button>
+</footer>
+</main>
+<dialog id="drawer" aria-labelledby="details">
+ <form method="dialog"><button aria-label="Close notes">Close ×</button></form>
+ <p class="cap">From the map room</p>
+ <h2 id="details">Building the route</h2>
+ <p>Two 36 × 22 maps. Each tile is 16 pixels square. The browser uses the same five tile layers, collision map and story stops as the editable Tiled files. Select Collision to check walkable spaces or Route to trace a path.</p>
+ <h3>01 &nbsp; Marigold Row</h3><p>The smith’s slate roof is visible from the entrance. Two routes split at the workshop. The upper path passes the bakery. The lower path winds past the square. Both lead to the only stone building in town.</p>
+ <h3>02 &nbsp; The Bellworks</h3><p>Here the same walk becomes a detour. The cell is straight ahead, but the crank is on the left and the switch is on the right. The rails link the two sides. Cold lamps mark the switch room.</p>
+ <div class="packs">
+  <a href="https://kenney.nl/assets/tiny-town" rel="noreferrer" target="_blank"><img src="tiny-town.png" alt="Kenney’s Tiny Town tile sheet"><span>Tiny Town 1.1 ↗</span></a>
+  <a href="https://kenney.nl/assets/tiny-dungeon" rel="noreferrer" target="_blank"><img src="tiny-dungeon.png" alt="Kenney’s Tiny Dungeon tile sheet"><span>Tiny Dungeon 1.0 ↗</span></a>
+ </div>
+ <p>All tile and character artwork by Kenney, used unchanged under CC0. The map layouts and path tests were built with AI-assisted code. The light, route and marker overlays run in the browser.</p>
+ <p class="cap">Level design · TurboNexic</p>
+</dialog>
+<noscript>Enable JavaScript to walk the maps.</noscript>
+</body></html>
