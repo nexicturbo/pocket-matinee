@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f9efcd">
+<title>Pip &amp; Peel · Game UI by TurboNexic</title>
+<meta name="description" content="Run through an orange grove, try the controls and stretch the buttons. A playable set of 14 game interface designs by TurboNexic.">
+<meta property="og:title" content="Pip &amp; Peel · A playable game UI collection">
+<meta property="og:image" content="https://nexicturbo.github.io/pocket-matinee/orchard/postcard.png">
+<link rel="icon" href="orange.png">
+<link rel="preload" href="peel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="atlas.js" defer></script>
+<script src="orchard.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#cabinet">Skip to controls</a>
+<div class="wrap">
+<header>
+<a class="brand" href="../"><img src="orange.png" width="32" height="32" alt="">TurboNexic</a>
+<nav aria-label="Work"><a href="#cabinet">UI collection</a><a href="#other">More games <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main>
+<div class="intro"><div class="eyeline"><span></span>GAME INTERFACE &nbsp; / &nbsp; PIXEL ART</div>
+<h1>Pip <i>&amp;</i> Peel</h1>
+<p>A rabbit, five oranges and fourteen game controls. Take them for a spin.</p></div>
+<div class="board">
+<section class="stage" id="stage" aria-label="Play Pip and Peel" aria-describedby="how" tabindex="0">
+<canvas id="world" width="432" height="240" aria-label="Pip the rabbit explores a hillside orchard. Collect five oranges and carry them to the striped cart."></canvas>
+<div class="hud">
+<button class="portrait clear" id="who" aria-label="Change character"><i data-art="player0"></i></button>
+<div class="meters"><div id="lives" aria-label="3 dash charges"></div><div class="bar skin" data-skin="trough" aria-label="Basket fill" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><b class="skin" data-skin="fill" id="basketBar"></b></div></div>
+<div class="spacer"></div>
+<div class="score skin" data-skin="panel"><i data-art="orange"></i><span id="tally">0/5</span></div>
+<div class="audio"><button class="btn square" data-skin="cream" id="sound" aria-label="Sound settings" aria-expanded="false" aria-controls="mix"><i data-art="quiet"></i></button>
+<div class="mix skin" data-skin="panel" id="mix" hidden><label for="volume">Sounds <output for="volume">0%</output></label>
+<input id="volume" type="range" value="0" min="0" max="100" step="5"><button class="btn mini" data-skin="mint" id="mute">Turn on</button></div></div>
+<button class="btn square" data-skin="cream" id="pause" aria-label="Pause game"><i data-art="pause"></i></button>
+</div>
+<div id="stick" aria-label="Drag to move" role="group"><i data-art="base"></i><i data-art="stick" id="thumb"></i></div>
+<div id="mission" class="skin" data-skin="panel" aria-live="polite"><i data-art="basket"></i><span>Pick 5 oranges</span></div>
+<button class="btn" data-skin="peach" id="dash"><i data-art="bolt"></i>Dash</button>
+<div id="cover" hidden><section role="dialog" aria-modal="true" aria-labelledby="title" id="pop" class="skin" data-skin="panel">
+<i id="badge" data-art="medal0"></i><h2 id="title">Take a break?</h2><div id="extras"></div>
+<p id="line"></p><div class="choice" id="answers"></div>
+</section></div>
+<div class="load" id="load">Opening the orchard…</div>
+</section>
+</div>
+<div class="how" id="how"><span><kbd>WASD</kbd> or <kbd>↑↓←→</kbd> to move &nbsp; <kbd>Space</kbd> to dash</span><span>On touch, drag the stick or tap a destination.</span></div>
+<section class="exhibit" id="cabinet">
+<div class="lead"><div><span class="eyeline">THE COLLECTION</span><h2>Try the pieces</h2></div><p>Every state is drawn on a pixel grid. The same corner pieces fit a tiny pause button and a two-line label.</p></div>
+<div class="samplegrid">
+<section class="sample large">
+<h3><b>01 — 03</b> Buttons &amp; text input</h3>
+<div class="mount fruit">
+<div class="labeltest"><button id="stretch" class="btn" data-skin="peach"><i data-art="basket"></i><span>Visit the farm stand</span></button></div>
+<div class="row glyphs"><button class="btn square" data-skin="mint" data-act="play" aria-label="Play the game"><i data-art="play"></i></button>
+<button class="btn square" data-skin="cream" aria-label="Select another label" data-act="label"><i data-art="arrow"></i></button>
+<button class="btn square" data-skin="peach" aria-label="Restore initial label" data-act="reset"><i data-art="restart"></i></button></div>
+<label class="skin field" data-skin="field"><input type="text" id="word" aria-label="Try your own button label" maxlength="42" value="Visit the farm stand" placeholder="Type a label" autocomplete="off" spellcheck="false"></label>
+</div><p>Type a label or use the arrow to switch examples. Press the big button to try its three states.</p>
+</section>
+<section class="sample">
+<h3><b>04 — 06</b> Sound &amp; settings</h3>
+<div class="mount pond">
+<div class="row"><button class="btn square" id="beep" data-skin="cream" aria-label="Test volume"><i data-art="sound"></i></button><input id="testvol" type="range" min="0" max="100" value="45" step="5" aria-label="Sample volume"><output for="testvol">45%</output></div>
+<div class="row spread"><label for="dusk"><i data-art="moon"></i>Dusk</label><button id="dusk" class="switch clear" role="switch" aria-checked="false" aria-label="Dusk color palette"><i data-art="toggle-off"></i></button></div>
+<div class="row spread"><label for="effects"><i data-art="flower"></i>Petals</label><button id="effects" class="switch clear" role="switch" aria-checked="true" aria-label="Floating petals"><i data-art="toggle-on"></i></button></div>
+</div><p>Try the slider and tap the speaker. Switch the orchard to dusk or turn off drifting petals.</p>
+</section>
+<section class="sample">
+<h3><b>07 — 10</b> Meters &amp; scoring</h3>
+<div class="mount sun">
+<div class="row hudDemo"><span class="score skin" data-skin="panel"><i data-art="slice"></i><span id="counter">0750</span></span><span id="units"></span></div>
+<div class="bar skin wide" data-skin="trough" aria-label="Sample charge" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><b class="skin" data-skin="fill" id="energy"></b></div>
+<div class="row rating" aria-label="Set star rating" role="group"></div>
+<div class="row"><button class="btn mini" data-skin="cream" id="take">Use</button><button class="btn mini" data-skin="mint" id="give">Refill</button></div>
+</div><p>Spend a heart or refill the bar. Watch the points roll up and set a rating with the stars.</p>
+</section>
+<section class="sample large">
+<h3><b>11 — 14</b> Dialogs, avatars &amp; joystick</h3>
+<div class="mount clover">
+<div class="row players" aria-label="Choose a character" role="group"><button class="clear actor" aria-label="Play as Pip" aria-pressed="true"><i data-art="player0"></i>Pip</button><button class="clear actor" aria-label="Play as Fig" aria-pressed="false"><i data-art="player1"></i>Fig</button></div>
+<div class="row"><button class="btn mini" data-skin="mint" id="dialogDemo">Pause menu</button><button class="btn mini" data-skin="peach" id="overDemo">Results</button></div>
+<button id="controlDemo" class="inline">Try the joystick ↑</button>
+</div><p>Switch characters, preview either dialog, or hold the stick and dash with a second finger.</p>
+</section>
+</div>
+</section>
+<section id="other">
+<div class="lead"><div><span class="eyeline">SELECTED WORK</span><h2>A few more worlds</h2></div></div>
+<div class="projects">
+<a href="../lume/"><img width="380" height="205" loading="lazy" src="../lume/share.jpg" alt="Red panda in a glowing forest"><b>Pandalume <span>↗</span></b><span>Arcade &amp; touch controls</span></a>
+<a href="../tiles/"><img width="380" height="205" loading="lazy" src="../tiles/village.webp" alt="Pixel art treetop village"><b>Bramble Post <span>↗</span></b><span>Character &amp; tile design</span></a>
+<a href="https://turbonexic.itch.io/quack-cab"><img width="380" height="205" loading="lazy" src="../art/Quack-Cab-Cover.png" alt="Duck driving a cab"><b>Quack Cab <span>↗</span></b><span>Driving game &amp; HUD</span></a>
+</div>
+</section>
+</main>
+<footer><span>TurboNexic · Game art &amp; interfaces</span><a href="#stage">Back to the grove ↑</a></footer>
+</div>
+</body></html>
