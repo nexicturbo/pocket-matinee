@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6efd9">
+<title>Bramble Post · TurboNexic</title>
+<meta name="description" content="Make a treetop mail run. Try the courier's outfits and check all twelve 32 × 32 tiles at play size.">
+<meta property="og:title" content="Bramble Post · TurboNexic">
+<meta property="og:image" content="https://nexicturbo.github.io/pocket-matinee/tiles/village.webp">
+<link rel="icon" href="wing.png">
+<link rel="stylesheet" href="post.css">
+<link rel="preload" as="image" href="village.webp">
+<script defer src="route.js"></script>
+<script defer src="post.js"></script>
+</head>
+<body>
+<main>
+<header><div class="mast"><img src="wing.png" alt="" width="68" height="68"><h1>Bramble <i>Post</i></h1></div>
+<div class="credit"><span>Code-drawn pixel art</span><a href="../">TurboNexic ↗</a></div></header>
+<div class="tape"></div>
+<div class="layout">
+ <section aria-label="Treetop delivery">
+  <div class="stage">
+   <img id="still" alt="A clock over the entrance of a woodland post office between two tree platforms" width="544" height="288" src="village.webp">
+   <canvas id="screen" width="544" height="288" hidden tabindex="0" aria-label="The Bramble Post route. Use the arrow keys to move and jump." aria-describedby="task"></canvas>
+   <div hidden id="tiled"><div id="repeat"></div><div class="sheet"><b id="selected">Moss</b><button id="size">2×</button><button id="close">Back to route</button></div></div>
+   <div id="success" hidden><span>3 / 3</span><strong>Mail delivered!</strong><button id="again">Run again</button></div>
+  </div>
+  <div class="playrow">
+   <div class="controls">
+    <button aria-label="Move left" data-move="left">←</button>
+    <button aria-label="Move right" data-move="right">→</button>
+    <button aria-label="Drop through platform" data-move="down" title="Drop through platform">↓</button>
+    <button aria-label="Jump" data-move="up">↑ <span>Jump</span></button>
+   </div>
+   <div class="tools"><button id="grid" aria-pressed="false"><span aria-hidden="true">⊞ </span>Grid</button><button id="pause" aria-label="Pause motion">Pause</button><button id="reset" aria-label="Reset delivery" title="Reset delivery">↺</button></div>
+  </div>
+ </section>
+ <aside>
+  <div class="mission"><div class="mini"><span>Route 01</span><output id="count" aria-label="Letters collected">0 / 3</output></div>
+  <p id="task" aria-live="polite">Catch the three flying letters. Bring them to the red box.</p></div>
+  <div class="dress">
+    <div class="preview"><canvas id="sprite" width="40" height="36" aria-label="Animated preview of the selected outfit"></canvas>
+    <div><b>Courier</b><div class="switch"><button data-tone="0" aria-pressed="true">Pine</button><button data-tone="1" aria-pressed="false">Plum</button></div></div></div>
+    <div class="clothes" aria-label="Costume layers"><button data-layer="0" aria-pressed="false">Base</button><button data-layer="1" aria-pressed="false">+ Coat</button><button data-layer="2" aria-pressed="false">+ Cap</button><button data-layer="3" aria-pressed="true">+ Scarf</button></div>
+    <div class="motion"><button aria-pressed="true" data-pose="0">Walk</button><button aria-pressed="false" data-pose="1">Idle</button><button aria-pressed="false" data-pose="2">Jump</button></div>
+  </div>
+  <p class="help">Use the buttons or arrow keys. Press ↓ to drop from a roof or platform.</p>
+ </aside>
+</div>
+<section class="tray" aria-label="Tile samples">
+ <div><h2>Tile drawer</h2><span>32 × 32 px</span></div>
+ <div id="materials" role="group" aria-label="Pick a tile to test repeat patterns"></div>
+ <p>Pick a tile to check how it repeats.</p>
+</section>
+<noscript>Enable JavaScript to play and try the outfit and tile controls.</noscript>
+<footer><span>Original work by TurboNexic · Preview only</span><a href="../quay/">More map work ↗</a></footer>
+</main></body></html>
