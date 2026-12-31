@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102633">
+<meta name="description" content="A six-second character animation by TurboNexic. Watch Koa reach, grip and lift a brass ferry bell. Inspect the Python and Cairo spline rig one frame at a time.">
+<meta property="og:url" content="https://nexicturbo.github.io/pocket-matinee/bell/">
+<meta property="og:title" content="Koa and the Ferry Bell · TurboNexic">
+<meta property="og:image" content="https://nexicturbo.github.io/pocket-matinee/bell/share.jpg">
+<meta property="og:description" content="One continuous spline, a living taper and an over-under grip. Explore the motion at 30 frames per second.">
+<link rel="icon" href="seal.svg"><link rel="stylesheet" href="wheel.css">
+<title>Koa and the Ferry Bell · TurboNexic</title>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><img src="seal.svg" alt="" width="36" height="36"><strong>TurboNexic</strong><span>Animation</span></div>
+  <a href="koa.mp4" class="file" download="Koa-Ferry-Bell.mp4" aria-label="Download the silent 1080p MP4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> MP4 <i>· 6.1 MB</i></a>
+</header>
+<div class="title"><h1>Koa <em>and the</em> Ferry Bell</h1><p>Python + Cairo <span> / </span> Cubic spline deformer</p></div>
+<section id="player" aria-label="Character animation player">
+ <div class="picture">
+  <video playsinline preload="auto" muted controls poster="first.jpg" aria-label="Silent animation. An octopus captain reaches across a ferry counter, winds the tip of one arm around a brass bell and rings it.">
+   <source src="koa.mp4" type="video/mp4"><source src="koa.webm" type="video/webm">
+   <a href="koa.mp4">Watch the MP4</a>
+  </video>
+  <canvas width="1920" height="1080" aria-hidden="true" hidden></canvas>
+  <button class="begin" type="button" hidden aria-label="Play the six-second clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z"/></svg><span>Play shot</span></button>
+ </div>
+ <div class="controls" hidden>
+  <div class="transport">
+   <button id="toggle" type="button" aria-label="Play" title="Play or pause (space)"><svg viewBox="0 0 24 24"><path id="playPath" d="M6 4v16l14-8Z"/></svg></button>
+   <input type="range" min="0" max="191" step="1" value="0" id="scrub" aria-label="Animation frame">
+   <output id="number" for="scrub" aria-live="off">001 <span>/ 192</span></output>
+   <div class="steppers">
+    <button id="back" type="button" aria-label="Previous frame" title="Previous frame (left arrow)"><svg viewBox="0 0 24 24"><path d="M4 5v14M19 5v14L8 12Z"/></svg></button>
+    <button id="next" type="button" aria-label="Next frame" title="Next frame (right arrow)"><svg viewBox="0 0 24 24"><path d="M20 5v14M5 5v14l11-7Z"/></svg></button>
+   </div>
+   <button id="slow" type="button" aria-label="Half speed" aria-pressed="false" title="Half speed">½×</button>
+   <button id="rig" type="button" disabled aria-pressed="false" title="Overlay the centerline and cross sections (R)"><svg viewBox="0 0 24 24"><circle cx="4" cy="18" r="2.3"/><circle cx="20" cy="6" r="2.3"/><path d="M6.5 18C15 18 8 6 17.5 6"/></svg>Rig</button>
+  </div>
+  <div class="beats" aria-label="Jump to a pose">
+   <button data-f="2">Rest</button>
+   <button data-f="52">Reach</button>
+   <button data-f="93">Grip</button>
+   <button data-f="115">Lift</button>
+   <button data-f="136">Ring</button>
+   <button data-f="179">Hold</button>
+  </div>
+  <div class="measure" hidden>
+   <div class="scale"><span>Arc length</span><b id="length">1.00×</b></div>
+   <div class="scale"><span>Width</span><b id="width">100%</b></div>
+   <div class="meter"><div id="bar"></div></div>
+   <p>Relative to rest <small>· gold bars show width</small></p>
+  </div>
+ </div>
+</section>
+<div class="metadata"><span>6.4 seconds &nbsp; / &nbsp; 30 fps &nbsp; / &nbsp; Silent</span><span id="tips">Space to play &nbsp; · &nbsp; ← → to step</span></div>
+<p id="alert" role="status"></p>
+<section class="detail">
+ <div class="notes">
+  <div class="kicker">Inside the rig</div>
+  <h2>Reach, <em>wrap,</em> lift.</h2>
+  <p>Watch the cups spread out as Koa reaches across the counter. The arm gets <strong>29% thinner</strong> at full stretch. The same dots and cups travel back with it.</p>
+  <p>Each frame, I measure the spline in three dimensions. The radius at every point follows the original taper multiplied by <strong>√(rest length / current length)</strong>. This preserves the arm’s modeled volume through the pull.</p>
+  <p>The last turn winds around the brass handle in depth. Its front edge crosses the shaft while the back edge slips behind it. The grip stays locked as the bell tips.</p>
+  <a class="download" href="koa-alpha.webm" download="Koa-Transparent.webm"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Transparent WebM <small>VP9 + alpha · 6 MB</small></a>
+ </div>
+ <figure>
+  <div id="swatch"><img src="wrap.png" width="608" height="608" alt="The spiral crossing in front of the handle and passing behind it on return."></div>
+  <figcaption><span>Frame 137 <i>· Alpha detail</i></span>
+   <div class="colors" role="group" aria-label="Inspect the edges on a different background" hidden>
+    <button aria-label="Checkerboard" data-bg="grid" aria-pressed="true"></button>
+    <button aria-label="Light background" data-bg="cream" aria-pressed="false"></button>
+    <button aria-label="Dark background" data-bg="ink" aria-pressed="false"></button>
+   </div>
+  </figcaption>
+ </figure>
+</section>
+<footer><span>TurboNexic · Koa and the Ferry Bell</span><span>Original artwork and rig drawn in code with Codex assistance.</span></footer>
+</main>
+<script src="wheel.js"></script>
+</body></html>
