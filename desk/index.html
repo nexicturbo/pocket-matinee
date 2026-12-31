@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Front Desk • Henderson Mejia</title>
+<meta name="description" content="A motel clerk takes a call. A 15-second animated comedy and six dialogue poses, in widescreen and vertical.">
+<meta name="theme-color" content="#21172c">
+<meta property="og:image" content="https://nexicturbo.github.io/pocket-matinee/desk/wide.jpg">
+<link rel="icon" href="star.svg" type="image/svg+xml">
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<main>
+<header>
+<a class="mark" href="../"><img src="star.svg" width="32" height="32" alt=""> Henderson Mejia</a>
+<nav aria-label="Other work"><a href="../dave/">3D puppetry <span>↗</span></a><a href="../shots/">Film reel <span>↗</span></a></nav>
+</header>
+<div class="intro">
+<div><div class="meta">An animated short <b>✦</b> 15 sec <b>✦</b> 24 fps</div>
+<h1>Front Desk</h1></div>
+<div class="formats" role="group" aria-label="Framing">
+<button aria-pressed="true" data-mode="wide"><span class="screen"></span>Widescreen</button>
+<button aria-pressed="false" data-mode="tall"><span class="screen tall"></span>Vertical</button>
+</div>
+</div>
+<div class="workbench">
+<div>
+<div class="viewer">
+<video id="movie" preload="metadata" playsinline controls poster="wide.jpg" aria-label="Watch Front Desk">
+<source src="wide.mp4" type="video/mp4">
+<source src="wide.webm" type="video/webm">
+<track src="desk.vtt" kind="captions" srclang="en" label="English">
+<a href="wide.mp4">Play movie</a>
+</video>
+</div>
+<div class="foot"><span>May works nights at a desert motel.</span><a id="direct" href="wide.mp4">Open MP4 ↗</a></div>
+</div>
+<section aria-labelledby="listen">
+<p class="meta" id="readout">Frame 001 / 360</p>
+<h2 id="listen">Mouth poses</h2>
+<p>Pick a sound to pause on its drawing. Step through the neighboring frames to see how the lips close and open.</p>
+<div class="poses" aria-label="Jump to a speech sound" role="group">
+<button data-frame="90" style="--x:0%" aria-label="O in No"><i></i>O <em>no</em></button>
+<button data-frame="96" style="--x:20%" aria-label="M in ma’am"><i></i>M <em>ma’am</em></button>
+<button data-frame="125" style="--x:40%" aria-label="F in flying"><i></i>F <em>flying</em></button>
+<button data-frame="126" style="--x:60%" aria-label="L in flying"><i></i>L <em>flying</em></button>
+<button data-frame="128" style="--x:80%" aria-label="Open vowel in flying"><i></i>AH <em>flying</em></button>
+<button data-frame="135" style="--x:100%" aria-label="S in saucer"><i></i>S <em>saucer</em></button>
+</div>
+<div class="step">
+<button id="previous" aria-label="Previous frame">← 1</button>
+<button id="replay">Replay</button>
+<button id="next" aria-label="Next frame">1 →</button>
+</div>
+<p id="problem" role="status" hidden>Use the MP4 link under the player to watch this version.</p>
+</section>
+</div>
+<footer><span>Original 2D animation with a custom Python and Cairo rig.</span><span>AI-generated character voice by OpenAI Sound.</span></footer>
+</main>
+<script src="desk.js"></script>
+</body>
+</html>
