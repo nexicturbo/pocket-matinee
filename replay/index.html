@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-mode="short">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff8e9">
+<title>Kevin, lean forward · Two gameplay edits by Henderson Mejia</title>
+<meta name="description" content="Watch the 38-second Short and the 99-second original. Switch formats at the same moments in a Quack Cab run.">
+<meta property="og:image" content="https://nexicturbo.github.io/pocket-matinee/replay/full.jpg">
+<meta property="og:title" content="Kevin, lean forward · One race, two edits">
+<meta property="og:description" content="A tiny margin, three ducklings and one very confused taxi driver. Watch both cuts of Quack Cab.">
+<link rel="icon" href="fare.svg" type="image/svg+xml">
+<link rel="stylesheet" href="replay.css">
+<script defer src="replay.js"></script>
+<body>
+<header>
+  <a class="logo" href="../"><img src="fare.svg" width="44" height="37" alt=""> Henderson Mejia</a>
+  <a class="more" href="../shots/">Motion reel <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+  <div class="copy">
+    <div class="kicker"><i></i> Quack Cab <b>/</b> Gameplay edit</div>
+    <h1>Kevin, <em>lean forward.</em></h1>
+    <p class="hook">Ten seconds. Three ducklings. A cab that looks like it made the ferry. Watch the replay.</p>
+  </div>
+  <div class="screen">
+    <div class="tabs" role="group" aria-label="Switch edits">
+      <button data-view="short" aria-pressed="true"><i></i> Short <time>0:38</time></button>
+      <button data-view="full" aria-pressed="false"><i></i> Full cut <time>1:39</time></button>
+    </div>
+    <div class="desk">
+      <div class="film">
+        <video id="short" playsinline preload="none" poster="short.jpg" controls aria-label="Short cut, 38 seconds, with open captions">
+          <source src="short.mp4" type="video/mp4"><source src="short.webm" type="video/webm">
+          <track src="short.vtt" kind="captions" srclang="en" label="English" >
+        </video>
+        <video id="full" playsinline preload="none" poster="full.jpg" controls hidden aria-label="Full cut, 99 seconds">
+          <source src="full.mp4" type="video/mp4"><source src="full.webm" type="video/webm">
+          <track src="full.vtt" kind="captions" srclang="en" label="English" default>
+        </video>
+        <button id="start" hidden aria-label="Play the Short">
+          <svg viewBox="0 0 52 52" width="40" height="40" aria-hidden="true"><path d="M16 11Q16 7 20 9L44 23Q49 26 44 29L20 43Q16 45 16 41Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+    <p class="tip" aria-live="polite">Switch cuts to follow the same moment.</p>
+  </div>
+  <div class="guide">
+    <div class="ticket"><span>Skip to a moment</span><span>30 fps</span></div>
+    <div class="beats">
+      <button data-index="0"><time>0:00</time> How is this a loss? <b>▶</b></button>
+      <button data-index="1"><time>0:10</time> Check the numbers <b>▶</b></button>
+      <button data-index="2"><time>0:19</time> The clean run <b>▶</b></button>
+    </div>
+    <details><summary>Editing notes &amp; credits</summary>
+      <p>The long cut lets Kevin miss his ride. For the Short I kept the near miss, cut the first attempt and put both driving lines on one clock. Switch cuts at any point to jump to the corresponding part of the story.</p>
+      <p>Editing, animation and sound design by Henderson Mejia / TurboNexic. Scripted runs in the original game. AI-generated narration with OpenAI Sound. <a href="https://turbonexic.itch.io/quack-cab">Play Quack Cab</a>.</p>
+    </details>
+    <div class="direct"><a href="short.mp4">Short MP4</a><a href="full.mp4">Full MP4</a><a id="cc" href="short.vtt">Captions</a></div>
+  </div>
+</main>
+</body>
+</html>
