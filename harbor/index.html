@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f2e6">
+<title>Harbor Lines · 14 logic puzzles by Henderson Mejia</title>
+<meta name="description" content="Give each mooring post one short rope. Match the shoreline numbers in fourteen progressive logic grids. Play here or print all fourteen with answers.">
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#102f42;--red:#b43623;--gold:#f1ac40;--sea:#066962;--paper:#f8f2e6;--fog:#d6deda}
+body{margin:0 auto;padding:0 26px;font:16px/1.48 'Segoe UI',Arial,sans-serif;background:var(--paper);color:var(--ink);max-width:1092px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:none;border:0;touch-action:manipulation}
+button:disabled{opacity:.38;cursor:default}
+button,a,select,summary{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #156ba3;outline-offset:2px;z-index:4}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+header,footer,.row,.print,button,.flag{display:flex;align-items:center}
+header{gap:.85em;padding:20px 0 15px;border-bottom:1.5px solid var(--ink);font-size:13px;letter-spacing:.14em;font-weight:750}
+.flag{gap:3px;transform:skew(-6deg)}.flag i{width:14px;height:18px;background:var(--ink);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.flag i:nth-child(2){background:var(--red)}.flag i:nth-child(3){background:var(--gold)}
+.print{margin-left:auto;gap:8px;font-size:15px;letter-spacing:0;text-decoration:none;padding:6px 0}
+.print:hover,summary:hover,a:hover{color:var(--red)}
+header svg,button svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+main{display:grid;grid-template-columns:1fr minmax(385px,46%);gap:7%;align-items:center;margin:clamp(25px,4vh,55px) 0}
+.lede{padding:12px 0 20px}.postcard svg{width:100%;display:block}.postcard{max-width:470px}
+.strap{font-size:12px;color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:.18em;margin:30px 0 6px}
+h1{font:700 clamp(48px,6.65vw,75px)/1.05 Georgia,'Times New Roman',serif;letter-spacing:-.062em;margin:0;white-space:nowrap}
+h1 em{color:var(--red);padding-right:.06em}
+.brief{max-width:36ch;font:clamp(19px,2.06vw,23px)/1.3 Georgia,'Times New Roman',serif;letter-spacing:-.014em;margin:22px 0 12px}
+.detail{max-width:46ch;margin:0 0 13px;color:#314e5b}
+details{max-width:440px}summary{font-weight:700;cursor:pointer;list-style:none;padding:6px 0;width:fit-content}
+summary::-webkit-details-marker{display:none}summary:after{content:'＋';color:var(--red);margin-left:7px;font-weight:bold}details[open] summary:after{content:'−'}
+.helpbody{padding:10px 0;font-size:15px}.helpbody svg{width:165px;display:block}.helpbody p{margin:10px 0}
+.card{background:#fffdf7;border:1.6px solid var(--ink);box-shadow:5px 6px 0 var(--ink);border-radius:9px;padding:12px clamp(15px,2.3vw,28px) 5px}
+.row{justify-content:space-between}
+button{justify-content:center;font-weight:650;padding:0 12px;min-height:44px;border-radius:4px;gap:7px}
+.nav{border-bottom:1px solid #c9d1cb;padding-bottom:11px}
+.nav button{border:1px solid #98aaae;width:41px;min-height:40px}
+.nav .choice{text-align:center;display:flex;align-items:center;flex-direction:column}
+select{font-size:19px;font-weight:750;letter-spacing:-.025em;max-width:100%;padding:2px 3px;border-radius:0}
+#level{font-size:13px;font-weight:500;color:#385463;letter-spacing:.04em}
+.boardShell{position:relative;width:min(100%,max(340px,48svh));margin:8px auto 16px;aspect-ratio:1;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#grid,#lines{position:absolute;inset:0;width:100%;height:100%}
+#grid{display:grid;grid-template: .68fr repeat(var(--n),1fr) / .68fr repeat(var(--n),1fr);font-size:clamp(15px,1.85vw,20px)}
+#lines{pointer-events:none;overflow:visible}
+.clue{display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;font-weight:730;position:relative}
+.clue.met{color:var(--sea)}.clue.over{color:var(--red)}
+.clue.met:after,.clue.over:after{position:absolute;content:'✓';left:calc(50% + .35em);font-size:.65em;top:calc(50% - .92em);font-weight:900}
+.clue.over:after{content:'!'}
+.tile{height:100%;width:100%;min-height:0;padding:0;border:0;border-radius:0;background:#fafaf1;box-shadow:inset -1px -1px 0 #87a6a8;position:relative;touch-action:manipulation}
+.tile.col{border-left:1.7px solid var(--ink)}.tile.top{border-top:1.7px solid var(--ink)}
+.tile.end{border-right:1.7px solid var(--ink);box-shadow:inset 0 -1px 0 #87a6a8}
+.tile.bottom{border-bottom:1.7px solid var(--ink)}
+.tile.bottom:not(.end){box-shadow:inset -1px 0 0 #87a6a8}.tile.bottom.end{box-shadow:none}
+.tile.taken{background:#e5f1ea}.tile.post{background:#e7eeea}.tile.possible{background:#fde9b2}
+.tile:after{content:'';display:block;aspect-ratio:1;position:absolute;pointer-events:none;border-radius:50%}
+.tile.possible:after{width:20%;background:var(--red);box-shadow:0 0 0 2px #fff9ed}
+.tile.post:after{width:42%;background:var(--ink);box-shadow:0 0 0 3px #fffdf8;z-index:1}
+.tile.selected{background:var(--gold)}.tile.selected:after{outline:2px solid var(--ink);outline-offset:3px}
+.tile.mark:after{content:'×';color:#607b83;line-height:1;font-size:1.44em}
+.tile.flash{outline:3px dashed var(--red);outline-offset:-5px}
+.tile:focus-visible{outline-offset:-4px}
+.meter{gap:15px;color:#395360;font-size:13px;font-weight:650;letter-spacing:.02em}
+#track{display:flex;flex:1;gap:5px}#track i{height:5px;flex:1;background:#d6e1dd;border-radius:4px}#track i.on{background:var(--sea)}
+.feedback{display:flex;gap:.35em;align-items:center;justify-content:center;min-height:62px;padding:5px 0}
+#note{font-size:15px;font-weight:580;text-align:center;margin:0;line-height:1.31;text-wrap:pretty}
+#note.error{color:#a22d1e}#note.success{color:var(--sea)}
+#carry{background:var(--ink);color:white;font-size:14px;min-height:40px;margin-left:8px}
+[hidden]{display:none!important}
+.tools{border-top:1px solid #c9d1cb;padding-top:4px}.tools button{font-size:15px;flex:1}
+.tools svg{width:18px}.tools button+button{position:relative}.tools button+button:before{position:absolute;content:"";width:1px;height:18px;background:#c4ccc6;left:0}
+footer{justify-content:space-between;border-top:1px solid #92a2a0;padding:15px 0 20px;font-size:13px;font-weight:500;color:#48606b}
+@media(hover:hover){button:not(:disabled):not(.tile):hover{background:#ebefe5;color:var(--ink)}.tile:hover{background:#fbdda2}.tile.selected:hover{background:#efbc67}}
+@media(max-width:820px){body{padding:0 18px}main{gap:4%;grid-template-columns:1fr 48%}.lede .brief{font-size:19px}.card{padding:10px 14px 4px}.tools button{padding:0 5px}}
+@media(max-width:700px){
+ body{max-width:524px;padding:0 16px}header{font-size:10px;letter-spacing:.1em;gap:8px;padding:7px 0 6px}.flag i{width:10px;height:14px}.print{font-size:13px;gap:4px}.print svg{width:18px}
+ main{display:block;margin:0}.lede{padding:15px 0 10px}.strap{display:none}.postcard{float:right;width:38%;margin-top:0;max-width:177px}
+ h1{font-size:clamp(28px,8.3vw,45px);margin-bottom:9px;letter-spacing:-.055em}.lede .brief{clear:both;font:15px/1.34 'Segoe UI',Arial,sans-serif;margin:0 0 5px;max-width:none;letter-spacing:0}
+ .detail{font-size:14px;max-width:none;line-height:1.34;margin:0}summary{font-size:14px;padding:5px 0 0}
+ details{max-width:none}.card{padding:8px 13px 4px;margin:0 2px 0 0;box-shadow:3px 4px 0 var(--ink)}
+ .nav{padding-bottom:7px}.nav button{min-height:38px;width:38px;padding:0 6px}select{font-size:17px;padding:0 2px}#level{font-size:12px}
+ .boardShell{width:100%;margin:4px auto 11px;max-width:384px}
+ #grid{font-size:17px}.meter{font-size:12px}.feedback{min-height:50px}
+ #note{font-size:14px}.tools button{font-size:14px;min-height:42px}.tools svg{width:17px}footer{margin-top:18px;font-size:12px}
+}
+@media(max-width:366px){
+ body{padding:0 11px}.card{padding:7px 9px 3px}.tools button{gap:5px}.lede .brief,.detail{font-size:13px}
+ .print{font-size:12px}#grid{font-size:15px}#level{font-size:11px}#carry{font-size:13px;padding:0 6px}
+ footer{font-size:11px}#note{font-size:13px}
+}
+
+</style>
+</head>
+<body>
+<header><div class="flag" aria-hidden="true"><i></i><i></i><i></i></div><span>HENDERSON MEJIA</span>
+<a class="print" download="Harbor-Lines.pdf" href="Harbor-Lines.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M6 17H3V8h18v9h-3M7 14h10v7H7zM17 11h1"/></svg> Print all 14</a></header>
+<main>
+<section class="lede" aria-labelledby="name">
+ <div class="postcard" aria-hidden="true"><svg viewBox="0 0 460 174" xmlns="http://www.w3.org/2000/svg">
+<title>A red sail passing the striped lighthouse</title>
+<defs>
+<pattern id="etch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M1 0V5" stroke="#f8f2e6" stroke-width=".95"/></pattern>
+<path id="bird" d="M0 4Q4 3 7 7Q10 1 16 0" fill="none" stroke="#102f42" stroke-width="1.8" stroke-linecap="round"/>
+<clipPath id="tower"><path d="M352 39H368L377 112H343Z"/></clipPath>
+<pattern id="sea" height="15" width="67" patternUnits="userSpaceOnUse"><path d="M1 4h38m9 0h6M24 11h38" fill="none" stroke="#ffecca" stroke-width="1.26"/></pattern>
+</defs>
+<circle cx="175" cy="69" r="52" fill="#f2ac43"/>
+<path fill="#f8f2e6" d="M26 56h150v1.9H26zm68 6h64v3H94zm96 22h84v1.5h-84zm8-4h45v1h-45z"/>
+<g stroke="#102f42" fill="none" stroke-width="1.35" opacity=".52" stroke-linecap="round">
+<path d="M16 53h33c5-10 19-10 28-8 5-12 34-19 42 1h45m-112 9h53m-25 5h37M223 39h18q5-10 21-8 18-13 29 2h29m-56 5h40M122 70H65m136 23h26m16-3h48"/>
+</g>
+<use href="#bird" x="221" y="53"/><use href="#bird" x="247" y="44"/><use href="#bird" x="227" y="71"/><use href="#bird" x="69" y="88"/>
+<path d="M19 120h427l-3 18-27-4-16 15-254 6-17-6-43-3-26-11H19Z" fill="#74b2b8"/>
+<path d="M20 122h420l-40 29H23Z" fill="url(#sea)"/>
+<g stroke="#102f42" stroke-width="1.85" fill="#f8f2e6" stroke-linejoin="round">
+<path d="M352 39H368L377 112H343Z"/>
+<path d="M334 49h53v14h-53zm0 29h53v14h-53z" fill="#ce482d" stroke="none" clip-path="url(#tower)"/>
+<path d="M345 35h30l-6 5h-18zm7-12h16v12h-16z"/>
+<path d="M348 23h24l-12-7zM360 16v-5m-10 20h20m-12-6v5m5-5v5" fill="#102f42"/>
+<path d="M347 34v-6h26v6M359 72v-4m0 33v-5"/>
+<path d="M309 106V91l13-12 15 12v13M322 79h15l12 12h-12z" fill="#ce482d"/>
+<path d="M309 106V91l13-12 15 12v13m-18 0v-9h6v9m18-9v4M377 112V96l14-11 14 11v19M391 85h14l14 11h-14z"/>
+<path d="M388 111v-11h5v11m-12-13h3m14 0h3m6 0h10v18"/>
+</g>
+<path d="M250 124l14-9 16-1 17-11 14 1 11-5 22 4 12-3 20 8 17-1 18 6 22-1 14 12z" fill="#102f42"/>
+<path d="M261 124l17-5 20-13 22-2 9 3 21-3 30 10 20-2 26 12z" fill="url(#etch)"/>
+<path fill="#102f42" d="M44 123l18-4 14-5 32-1 17 5 23-2 27 7zM104 135h107l-17 10h-72z"/>
+<g stroke="#102f42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M159 37v101m-44-6l44-89 41 89M154 50l-39 76h39z" fill="#f8f2e6"/>
+<path d="M164 44q33 38 35 83h-35z" fill="#ce482d"/>
+<path d="M164 124V63q14 28 18 60" fill="url(#etch)" stroke="none"/>
+<path d="M158 37l-20 4 20 4" fill="#ce482d" stroke-width="1.5"/>
+<path d="M97 145h122m-70 6h51m-85-3h33M7 124h96m119 3h232m-354 6H27m273-1h133m-188 4h50m-66 6h27m20 8h127m-80-9h91m-306 15h230m-298 6h84m125 3h67m34-8h65m-237 8h64m-199-25h42" fill="none"/>
+<path d="M33 165v-56q6-4 13 0v56m25-10v-40q6-4 11 0v40" fill="#102f42"/>
+<path d="M36 113v48m39-44v35" stroke="#f8f2e6" stroke-width="1.2"/>
+<path d="M11 149Q25 142 38 124Q56 158 78 126Q87 145 105 146" stroke-width="3.5" fill="none"/>
+<path d="M342 145l7-11 7 11z" fill="#ce482d"/>
+</g>
+</svg>
+</div>
+ <p class="cap strap">A seaside logic puzzle</p>
+ <h1 id="name">Harbor <em>Lines</em></h1>
+ <p class="brief">Draw one straight rope from each post into <strong>1 or 2 squares</strong>. Go up, down, left or right. Match the numbers at the edges.</p>
+ <p class="detail">Each number counts rope squares in that row or column. Leave posts out of the count. Ropes can touch, but can’t share squares or pass through a post.</p>
+ <details id="guide"><summary>How to play</summary>
+ <div class="helpbody">
+ <svg viewBox="0 0 180 42" aria-label="One post with a two-square rope going right in a row marked 2" role="img">
+ <g stroke="currentColor" fill="none"><path d="M38 1h120v40H38zM78 1v40M118 1v40"/></g>
+ <path d="M58 21h80" fill="none" stroke="#c33924" stroke-width="5"/>
+ <circle cx="138" cy="21" r="6" stroke="#c33924" stroke-width="4" fill="#fff"/>
+ <circle cx="58" cy="21" r="11" fill="currentColor"/><text x="17" y="27" text-anchor="middle" font-size="18" fill="currentColor" font-weight="700">2</text></svg>
+ <p>The post on the left sends its rope two squares right. That fills this row’s quota. Each rope square counts once in its row and once in its column. A zero means keep that whole line clear of rope. Ropes may touch side by side.</p>
+ <p>Tap a dark post, then a highlighted end square. Pick the same post to change the length or direction. Tap any drawn rope with no post selected to erase it. Tap empty water to add or remove a pencil cross.</p>
+ <p>Read coordinates from the top left. Columns start at A and rows start at 1. A check means the count matches. An exclamation means too many squares. Use <b>Hint</b> to find a first move or spot a mistake.</p>
+ <p>Use Tab to reach the grid, arrows to move, Enter or Space to select, and Escape to cancel. Progress saves in this browser when storage is available.</p>
+ </div></details>
+</section>
+<section class="card" aria-label="Play Harbor Lines">
+ <div class="row nav"><button id="prev" aria-label="Previous puzzle"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <div class="choice"><select id="choose" aria-label="Choose puzzle"></select><span id="level"></span></div>
+ <button id="next" aria-label="Next puzzle"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div class="boardShell"><div id="grid" role="group" aria-label="Rope grid" aria-describedby="note"></div><svg id="lines" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+ <div class="row meter" aria-hidden="true"><span id="meter"></span><div id="track"></div></div>
+ <div class="feedback"><p id="note" role="status" aria-live="polite"></p><button id="carry" hidden>Next puzzle →</button></div>
+ <div class="row tools">
+ <button id="undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-2" transform="translate(0 -1.6)"/></svg>Undo</button>
+ <button id="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-4-4-4-4-9a7 7 0 0114 0c0 5-4 5-4 9zM10 21h4"/></svg>Hint</button>
+ <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 111 7"/></svg>Reset</button>
+ </div>
+</section>
+</main>
+<footer><span id="score">Fourteen puzzles</span><span>Harbor Lines &nbsp;·&nbsp; <a href="../">Pocket Matinee</a></span></footer>
+<script>const PUZZLES=[{"n":4,"p":[0,3,8,12],"q":[2,1,0,2,1,2,2,0],"a":[1,2,4,14],"o":[1,2,3,0]},{"n":4,"p":[7,10,12,15],"q":[1,0,2,2,0,2,1,2],"a":[3,9,14,11],"o":[0,1,2,3]},{"n":5,"p":[5,8,18,20,22],"q":[0,0,3,2,2,2,1,2,2,0],"a":[15,13,23,21,12],"o":[1,0,2,3,4]},{"n":5,"p":[1,9,10,23,24],"q":[0,2,2,2,1,1,2,1,1,2],"a":[11,8,15,22,14],"o":[0,1,3,4,2]},{"n":5,"p":[0,3,8,9,10,21],"q":[2,1,1,1,3,3,0,2,2,1],"a":[5,2,13,4,20,23],"o":[0,1,2,4,5,3]},{"n":5,"p":[4,13,15,19,21,22],"q":[0,2,2,3,1,1,2,1,3,1],"a":[9,8,10,17,11,23],"o":[0,1,2,3,4,5]},{"n":5,"p":[9,10,11,14,18,22],"q":[1,3,2,3,1,1,3,3,3,0],"a":[7,15,1,12,16,23],"o":[0,2,3,5,1,4]},{"n":6,"p":[2,3,9,16,23,26,28],"q":[3,1,3,0,3,0,2,2,2,1,1,2],"a":[0,4,8,14,17,24,29],"o":[0,1,2,3,5,6,4]},{"n":6,"p":[7,14,15,18,31,32,34],"q":[1,0,2,3,1,2,1,4,1,2,0,1],"a":[1,12,21,20,25,33,35],"o":[6,0,4,1,2,3,5]},{"n":6,"p":[0,2,9,21,23,31,33],"q":[1,3,1,2,2,0,1,4,1,1,1,1],"a":[6,1,7,22,17,19,27],"o":[0,6,1,2,4,3,5]},{"n":6,"p":[1,10,12,14,17,18,24,30],"q":[2,4,3,1,1,2,2,5,3,1,1,1],"a":[13,11,0,2,15,19,25,32],"o":[5,6,7,0,1,2,3,4]},{"n":6,"p":[4,8,10,12,17,19,32,35],"q":[1,1,2,3,2,4,2,2,2,1,3,3],"a":[5,20,22,6,29,25,30,33],"o":[0,2,4,1,3,5,6,7]},{"n":6,"p":[6,7,10,11,23,29,30,32,33],"q":[1,2,3,2,3,3,2,1,2,2,4,3],"a":[18,9,22,5,17,27,31,26,35],"o":[1,7,6,0,4,5,8,2,3]},{"n":6,"p":[2,9,14,15,23,25,30,33,34],"q":[2,2,2,4,4,1,1,5,3,2,3,1],"a":[0,7,26,16,29,13,31,21,22],"o":[1,5,6,0,2,3,4,8,7]}];
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), total=PUZZLES.length,storeKey='matinee.harbor.v1';
+const names=['First Light','Pilot Flag','Slack Tide','Slipway','Lantern Pier','Sea Wall','Windward','Breakwater','Half Hitch','Soundings','Spring Tide','Gale Warning','Outer Banks','Last Ferry'];
+const nice=i=>String(i+1).padStart(2,'0');
+const blank=g=>({a:g.p.map(()=>-1),x:[]});
+const grid=$('grid'), picker=$('choose'),lines=$('lines');
+let idx=0,g,st,selected=-1,tiles=[],clues=[],history=[],at=0,beacon=-1;
+let boards=PUZZLES.map(blank);
+function path(g,k,e){
+ const p=g.p[k],n=g.n;
+ if(!Number.isInteger(e)||e<0||e>=n*n||p===e)return [];
+ const dr=Math.floor(e/n)-Math.floor(p/n),dc=e%n-p%n;
+ if((dr&&dc)||Math.abs(dr+dc)>2)return [];
+ let a=Math.abs(dr+dc)===1?[e]:[(p+e)/2,e];
+ return a.some(x=>g.p.includes(x))?[]:a;
+}
+function valid(g,s){
+ if(!s||!Array.isArray(s.a)||s.a.length!==g.p.length||!Array.isArray(s.x))return false;
+ const used=new Set(g.p);
+ for(let i=0;i<s.a.length;i++){
+  if(s.a[i]===-1)continue;
+  let cells=path(g,i,s.a[i]);if(!cells.length)return false;
+  for(let c of cells){if(used.has(c))return false;used.add(c)}
+ }
+ for(let c of s.x){if(!Number.isInteger(c)||c<0||c>=g.n*g.n||used.has(c))return false;used.add(c)}
+ return true;
+}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify({idx,boards}))}catch{}}
+function load(){
+ try{let v=JSON.parse(localStorage.getItem(storeKey));
+ if(v&&Array.isArray(v.boards)){
+  boards=boards.map((s,j)=>valid(PUZZLES[j],v.boards[j])?v.boards[j]:s);
+  if(Number.isInteger(v.idx)&&v.idx>=0&&v.idx<total)idx=v.idx;
+ }}catch{}
+}
+function boardInfo(g,s){
+ const used=Array(g.n**2).fill(-1),count=g.q.map(()=>0);
+ s.a.forEach((e,k)=>path(g,k,e).forEach(t=>{
+  used[t]=k;count[Math.floor(t/g.n)]++;count[g.n+t%g.n]++;
+ }));
+ return {used,count,full:s.a.every(e=>e>=0),over:count.some((v,i)=>v>g.q[i])};
+}
+const finished=(g,s)=>{const f=boardInfo(g,s);return f.full&&f.count.every((v,i)=>v===g.q[i])};
+function pos(i){return String.fromCharCode(65+i%g.n)+(Math.floor(i/g.n)+1)}
+function coord(i){return [i%g.n+1.18,Math.floor(i/g.n)+1.18]}
+function rope(p,e){
+ const [x,y]=coord(p),[u,v]=coord(e),d='M'+x+' '+y+' L'+u+' '+v;
+ return '<path d="'+d+'" stroke="#fffdf7" stroke-width=".17"/><path d="'+d+'" stroke="#b43623" stroke-width=".106"/><circle cx="'+u+'" cy="'+v+'" r=".115" stroke="#b43623" stroke-width=".077" fill="#fffdf7"/>';
+}
+function setFocus(i){
+ if(tiles[at])tiles[at].tabIndex=-1;at=i;tiles[at].tabIndex=0;
+}
+function notify(text,type=''){
+ $('note').textContent=text;$('note').className=type;
+}
+function target(i,used){
+ return selected>=0&&!st.x.includes(i)&&path(g,selected,i).length>0&&path(g,selected,i).every(c=>(used[c]===-1||used[c]===selected)&&!st.x.includes(c));
+}
+function draw(msg='',type=''){
+ const {n,p,q}=g,{used,count,full,over}=boardInfo(g,st);
+ const solved=finished(g,st),num=st.a.filter(e=>e>=0).length;
+ const done=boards.filter((s,i)=>finished(PUZZLES[i],s)).length;
+ q.forEach((v,j)=>{
+  const a=clues[j],c=count[j],desc=(j<n?'Row '+(j+1):'Column '+String.fromCharCode(65+j-n))+', '+c+' of '+v;
+  a.textContent=v;a.className='clue'+(c>v?' over':c===v?' met':'');a.title=desc;a.setAttribute('aria-label',desc);
+ });
+ tiles.forEach((b,i)=>{
+  const k=p.indexOf(i),r=Math.floor(i/n),c=i%n,can=target(i,used);
+  const classes=['tile'],add=(x,s)=>x&&classes.push(s);
+  add(r===0,'top');add(r===n-1,'bottom');add(c===0,'col');add(c===n-1,'end');
+  add(used[i]>=0,'taken');add(st.x.includes(i),'mark');add(k>=0,'post');
+  add(k>=0&&k===selected,'selected');add(can,'possible');add(beacon===i,'flash');
+  b.className=classes.join(' ');
+  let desc=k>=0?'post'+(st.a[k]===-1?', free':', rope to '+pos(st.a[k])):used[i]!==-1?'rope from '+pos(p[used[i]]):st.x.includes(i)?'pencil cross':'water';
+  if(can)desc+=', possible end';
+  if(k>=0)b.setAttribute('aria-pressed',String(k===selected));else b.removeAttribute('aria-pressed');
+  b.setAttribute('aria-label',pos(i)+', '+desc+'. Row '+count[r]+' of '+q[r]+', column '+count[n+c]+' of '+q[n+c]);
+ });
+ lines.innerHTML=st.a.map((e,k)=>e<0?'':rope(p[k],e)).join('');
+ $('meter').textContent=num+' of '+p.length+' ropes';
+ $('track').innerHTML=p.map((_,k)=>'<i class="'+(k<num?'on':'')+'"></i>').join('');
+ $('undo').disabled=!history.length;$('reset').disabled=!num&&!st.x.length;
+ $('hint').disabled=solved;$('carry').hidden=!(solved&&selected<0&&done<total);
+ $('score').textContent=done+' of '+total+' solved';
+ Array.from(picker.options).forEach((o,j)=>{const t='Puzzle '+nice(j)+' / '+total+(finished(PUZZLES[j],boards[j])?' ✓':'');if(o.textContent!==t)o.textContent=t});
+ if(msg)notify(msg,type);
+ else if(selected>=0){
+  const a=tiles.map((_,i)=>target(i,used)?pos(i):null).filter(Boolean);
+  notify(a.length?'Post '+pos(p[selected])+' · Pick an end at '+a.join(', ')+'.':'No open path. Deselect the post to erase a rope or cross.',a.length?'':'error');
+ }
+ else if(solved)notify(done===total?'All 14 solved. Safe harbor!':'All tied up!','success');
+ else if(over)notify('Too many squares on a line marked ! Try shortening or moving a rope.','error');
+ else if(full)notify('Check the numbers. A rope needs to reach farther.','error');
+ else notify(num?'Pick another post. Tap a rope to erase it.':'Pick a dark post, then tap where its rope ends.');
+ save();
+}
+function record(){history.push(JSON.stringify(st));if(history.length>120)history.shift()}
+function click(i){
+ setFocus(i);beacon=-1;
+ const k=g.p.indexOf(i),{used}=boardInfo(g,st);
+ if(k>=0){selected=k===selected?-1:k;draw();return}
+ if(selected>=0){
+  if(!target(i,used)){
+   draw(st.x.includes(i)?'Deselect the post and tap the cross to clear it.':'Pick a highlighted square in a straight line. Ropes need clear water.','error');return;
+  }
+  if(st.a[selected]!==i){record();st.a[selected]=i}
+  selected=-1;draw();return;
+ }
+ record();
+ if(used[i]>=0)st.a[used[i]]=-1;
+ else if(st.x.includes(i))st.x=st.x.filter(x=>x!==i);
+ else st.x.push(i);
+ draw();
+}
+function hint(){
+ const wrong=st.a.findIndex((e,k)=>e>=0&&e!==g.a[k]);
+ selected=-1;beacon=-1;
+ if(wrong>=0){
+  beacon=g.p[wrong];draw('Recheck the rope from '+pos(beacon)+'. Try a different end.','error');return;
+ }
+ const crossed=st.x.find(i=>g.a.some((e,k)=>path(g,k,e).includes(i)));
+ if(crossed!==undefined){beacon=crossed;draw('Clear the cross at '+pos(crossed)+'. A rope needs that square.','error');return}
+ const k=(idx===0?[2,3,0,1]:g.o).find(i=>st.a[i]===-1);
+ if(k==null){draw();return}
+ selected=k;beacon=g.a[k];const start=g.p[k],len=path(g,k,beacon).length;
+ const d=beacon-start,dir=Math.abs(d)>=g.n?(d>0?'down':'up'):(d>0?'right':'left');
+ if(idx===0&&start===0){draw('With A2 used, both top posts must go inward. Give A1 one square to the right.');return}
+ if(idx===0&&start===g.p[3]){draw('Row 4 needs two. Only the corner post can reach it. Go right two squares.');return}
+ if(idx===0&&start===g.p[2]){draw('Row 3 is zero. The post at A3 can only go up one square.');return}
+ draw('From '+pos(start)+', go '+dir+' '+len+' square'+(len===1?'':'s')+' to '+pos(beacon)+'.');
+}
+function change(j){
+ if(!(j>=0&&j<total))return;
+ idx=j;g=PUZZLES[idx];st=boards[idx];selected=-1;beacon=-1;history=[];tiles=[];clues=[];at=g.p[0];
+ const {n}=g;
+ picker.value=idx;$('prev').disabled=!idx;$('next').disabled=idx===total-1;
+ $('level').textContent=names[idx]+' · '+n+' × '+n;
+ grid.style.setProperty('--n',n);
+ grid.replaceChildren(document.createElement('span'));
+ const clue=i=>{let b=document.createElement('span');b.setAttribute('role','img');clues[i]=b;grid.append(b)};
+ for(let c=0;c<n;c++)clue(n+c);
+ for(let r=0;r<n;r++){
+  clue(r);
+  for(let c=0;c<n;c++){
+   const i=r*n+c,b=document.createElement('button');
+   b.type='button';b.tabIndex=i===at?0:-1;b.dataset.i=i;
+   b.addEventListener('click',()=>click(i));
+   b.addEventListener('keydown',ev=>{
+    const map={ArrowUp:r?i-n:i,ArrowDown:r<n-1?i+n:i,ArrowLeft:c?i-1:i,ArrowRight:c<n-1?i+1:i};
+    if(ev.key==='Escape'){selected=-1;beacon=-1;draw();return}
+    if(Object.hasOwn(map,ev.key)){ev.preventDefault();setFocus(map[ev.key]);tiles[at].focus()}
+   });tiles.push(b);grid.append(b);
+  }
+ }
+ lines.setAttribute('viewBox','0 0 '+(n+.68)+' '+(n+.68));draw();
+}
+PUZZLES.forEach((_,i)=>picker.add(new Option('',i)));
+picker.addEventListener('change',()=>change(+picker.value));
+$('prev').onclick=()=>change(idx-1);
+$('next').onclick=()=>change(idx+1);
+$('carry').onclick=()=>{for(let k=1;k<total;k++){let i=(idx+k)%total;if(!finished(PUZZLES[i],boards[i])){change(i);tiles[at].focus({preventScroll:true});return}}};
+$('undo').onclick=()=>{if(history.length){st=boards[idx]=JSON.parse(history.pop());selected=-1;beacon=-1;draw()}};
+$('reset').onclick=()=>{record();st=boards[idx]=blank(g);selected=-1;beacon=-1;draw('Grid cleared. Undo brings it back.')};
+$('hint').onclick=hint;
+load();change(idx);
+})();
+</script>
+</body>
+</html>
