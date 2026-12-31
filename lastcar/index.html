@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071617">
+<meta name="description" content="Three nights at a closing drive-in. One car nobody remembers. Restore the recordings and find out who got out. A tiny browser mystery by TurboNexic.">
+<title>Last Car Out · A Larkspur Drive-In mystery</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230d2526' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23ff7955' d='M5 11h22l3 13H2z'/%3E%3Cpath stroke='%23ffffbc' stroke-width='3' d='M5 19h5m12 0h5'/%3E%3C/svg%3E">
+<link rel="preload" href="../art/plex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./drive.css">
+</head>
+<body>
+<a href="#actions" class="skip">Jump to controls</a>
+<main id="cabinet" aria-label="Last Car Out">
+<header>
+<button id="lark" aria-label="Open shift notes"><svg width="32" height="24" viewBox="0 0 42 28" fill="none" aria-hidden="true"><path stroke="currentColor" d="M4 18V5l34-3v16H4Zm6 0v6m21-6v6M2 24h38" stroke-width="2"/><path d="m22 5 1.4 4L28 10l-4.6 1-1.4 5-1-5-5-1 5-1Z" fill="currentColor"/></svg><span>Larkspur</span></button>
+<div id="shift">DRIVE-IN THEATRE</div>
+<nav aria-label="Game controls"><button id="sound" aria-label="Sound effects" aria-pressed="false">Sound off</button><button id="notebook" aria-haspopup="dialog" aria-label="Casebook and help">Book</button></nav>
+</header>
+<section id="story" class="start">
+<div id="art">
+<canvas id="lot" width="640" height="400" role="img" aria-label="A car approaches a drive-in on a wet October evening."></canvas>
+<div id="signal" hidden aria-hidden="true"></div>
+<div id="hot"></div>
+<div id="stamp" hidden></div>
+<div id="credits"></div>
+</div>
+<article id="console">
+<div class="rail"><i></i><i></i><i></i></div>
+<div id="paper">
+<div id="storyText" aria-live="polite" aria-atomic="true">
+<p id="date"></p>
+<h1 id="headline" tabindex="-1">Last Car Out</h1>
+<div id="body"></div>
+</div>
+<div id="actions"></div>
+<p id="feedback" role="status"></p>
+</div>
+</article>
+</section>
+<footer><span id="tty">COUNTY ROUTE 9 · 1996</span><span id="meter"></span><span>TurboNexic</span></footer>
+</main>
+<dialog id="book" aria-labelledby="btitle">
+<div class="sheet">
+<form method="dialog"><button id="shut" aria-label="Return to game">Close ×</button></form>
+<p class="kicker">LARKSPUR &nbsp; / &nbsp; PROJECTION</p>
+<h2 id="btitle">Shift book</h2>
+<div id="notes"></div>
+<div class="row"><button id="reduce" aria-pressed="false">Reduce motion</button><button id="restart">Restart</button></div>
+</div>
+</dialog>
+<noscript>This game needs JavaScript enabled.</noscript>
+<script defer src="./lot.js"></script>
+<script defer src="./shift.js"></script>
+</body>
+</html>
