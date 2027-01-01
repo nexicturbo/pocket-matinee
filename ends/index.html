@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Both Ends · Henderson Mejia</title>
+<meta name="description" content="Why did Barbados defend both goals in a Caribbean Cup qualifier? See the 48-second film, then try the two finishes on a tabletop pitch.">
+<meta name="theme-color" content="#081d1b">
+<meta property="og:title" content="Both Ends · 48 seconds of football">
+<meta property="og:description" content="The day Barbados defended both goals. A short film and an interactive tactics board.">
+<meta property="og:image" content="https://nexicturbo.github.io/pocket-matinee/ends/cover.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="../shots/iris.svg">
+<link rel="preload" href="../art/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="match.css">
+<script defer src="match.js"></script>
+</head>
+<body>
+<header>
+<a href="../" class="brand"><img alt="" src="../shots/iris.svg" width="32" height="32">Henderson Mejia</a>
+<span class="fixture"><i class="brb"></i>Barbados <em>v</em> Grenada<i class="grn"></i></span>
+<a class="more" href="../shots/#race">More work <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+</header>
+<main>
+<h1 class="sr">Both Ends</h1>
+<section aria-label="Watch the film">
+<div class="player">
+<video controls playsinline width="1280" height="720" preload="none" poster="cover.jpg" src="both-ends.mp4" aria-label="Both Ends. A 48-second film with on-screen text, music and sound effects." aria-describedby="below"><a href="both-ends.mp4">Play the MP4</a></video>
+<button class="start" aria-label="Play Both Ends" hidden><img src="cover.jpg" width="1440" height="810" alt=""><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2v16l14-8Z"/></svg> Play film <small>00:48</small></span></button>
+</div>
+<nav aria-label="Film chapters" hidden>
+<button data-ch="0"><img alt="" src="start.webp"><span><time>00:00</time>The match</span></button>
+<button data-ch="13.125"><img alt="" src="rule.webp"><span><time>00:13</time>The rule</span></button>
+<button data-ch="16.34"><img alt="" src="own.webp"><span><time>00:16</time>Own goal</span></button>
+<button data-ch="24"><img alt="" src="nets.webp"><span><time>00:24</time>Both nets</span></button>
+<button data-ch="38.92"><img alt="" src="end.webp"><span><time>00:39</time>Extra time</span></button>
+</nav>
+</section>
+<div id="below">
+<div class="intro"><p class="kicker">Barbados v Grenada &nbsp; / &nbsp; 1994</p>
+<h2>Why defend both goals?</h2>
+<p>Barbados needed to win by two to qualify for the Caribbean Cup. With three minutes left, they scored an own goal to make it 2–2. One strange rule made that a smart move. <a href="https://www.theguardian.com/football/2002/mar/28/theknowledge.sport">The Guardian</a> recounts the match.</p>
+</div>
+<section class="tactic" aria-labelledby="board-title" hidden>
+<div><p class="kicker">87th minute &nbsp; / &nbsp; Your move</p>
+<h2 id="board-title">You’re Grenada. <br>Pick a goal.</h2>
+<p>Try either end. Each choice shows what happens if the score holds until the whistle.</p>
+<div class="choices">
+<button data-choice="0" aria-pressed="false">← Their goal</button>
+<button data-choice="1" aria-pressed="false">Your goal →</button>
+<button data-choice="2" aria-pressed="true">No goal</button>
+</div></div>
+<div class="play">
+<div class="pitch">
+<img src="board.webp" width="1280" height="720" alt="Tactics board. Barbados defend the left end and Grenada defend the right.">
+<svg viewBox="0 0 1280 720" aria-hidden="true"><path d="M640 360Q390 310 160 359" class="route l"/><path d="M640 360Q890 400 1120 359" class="route r"/></svg><span class="dot"></span>
+</div>
+<div aria-live="polite" aria-atomic="true" class="result">
+<p class="score">Barbados <b>2 – 2</b> Grenada</p>
+<p class="note">Extra time. The first goal wins and counts double.</p>
+</div>
+</div>
+</section>
+<details><summary>Read the match story</summary>
+<p>Barbados led 2–0, exactly the margin they needed. Grenada got one back in the 83rd minute. At 2–1, Grenada would go through despite losing.</p>
+<p>A tie would force extra time, when the first goal ended the match and counted for two. Barbados deliberately scored in their own net. That gave them a way to win by two, provided they could keep the score level until the end of normal time.</p>
+<p>Now Grenada could qualify by scoring at either end. A goal in the Barbados net meant a 3–2 win for Grenada. An own goal meant losing 3–2, a small enough defeat to qualify. Barbados defended both ends. They held on until extra time, scored the golden goal and went through 4–2.</p>
+<p>Further reading in <a href="https://www.planetfootball.com/nostalgia/when-barbados-grenada-both-tried-to-score-deliberate-own-goals">Planet Football</a> and <a href="https://thehomeofcaribbeanfootball.wordpress.com/2014/05/22/barbados-v-grenada-1994-one-of-the-strangest-football-matches-ever/">The Home of Caribbean Football</a>.</p>
+</details>
+<footer><p>Original 3D animation and sound design. The counters illustrate the tactics. Their positions are approximate.</p><a href="both-ends.mp4">Open MP4 ↗</a></footer>
+</div>
+</main>
+</body>
+</html>
